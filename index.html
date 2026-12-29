@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en" data-mood="golden">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vandanath Studio — Newborn, Maternity, Pre-Wedding &amp; Reels Photography | Kalyan, Maharashtra</title>
+  <meta name="description" content="Vandanath Studio in Kalyan, Maharashtra captures timeless Newborn, Maternity, Kids, Family, Traditional, Pre-Wedding photography and cinematic reels across Maharashtra. 5.0★ rated on Google.">
+  <meta name="theme-color" content="#0d0a09">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Vandanath Studio — Fine-Art Photography &amp; Reels">
+  <meta property="og:description" content="Newborn, Maternity, Kids, Family, Lifestyle, Pre-Wedding &amp; Reels shoots available all over Maharashtra. Book directly on WhatsApp.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/vs-0008.jpg">
+
+  <link rel="icon" type="image/jpeg" href="assets/images/vs-logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Interactive 3D WebGL Aperture & Bokeh Lighting Stage -->
+  <canvas id="studio-canvas" aria-hidden="true"></canvas>
+  <div class="studio-ambient" aria-hidden="true"></div>
+  <div class="studio-grain" aria-hidden="true"></div>
+  <div class="shutter-flash" id="shutter-flash" aria-hidden="true"></div>
+
+  <!-- Sticky Glass Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Vandanath Studio home">
+        <span class="brand-mark">
+          <img src="assets/images/vs-logo.jpg" alt="Vandanath Studio logo" width="40" height="40">
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Vandanath</span>
+          <span class="brand-sub">Studio · Kalyan</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#reels">Reels</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#about">Studio</a></li>
+          <li><a href="#book">Enquire</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-controls">
+        <button type="button" class="icon-btn" id="sound-toggle" aria-pressed="false" aria-label="Enable studio sound effects" title="Toggle studio sound effects">
+          <svg id="sound-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+          <svg id="sound-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+          <span class="btn-text" id="sound-label">Sound</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="motion-toggle" aria-label="Pause background motion" title="Pause or play 3D motion">
+          <svg id="motion-icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>
+          </svg>
+          <svg id="motion-icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <polygon points="6 4 20 12 6 20 6 4"/>
+          </svg>
+          <span class="btn-text" id="motion-label">Pause</span>
+        </button>
+
+        <a href="#book" class="nav-cta" id="header-book-cta">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.07c-.24.68-1.42 1.3-1.96 1.38-.5.07-1.13.1-1.82-.12-.42-.14-.96-.32-1.65-.62-2.9-1.25-4.79-4.18-4.94-4.37-.15-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.25.6.85 2.08.92 2.23.08.15.13.33.03.53-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.38 1.47.3.15.47.12.64-.07.18-.2.74-.86.94-1.15.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.34.07.13.07.72-.17 1.4z"/>
+          </svg>
+          <span class="cta-label">Book Shoot</span>
+        </a>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-open" aria-label="Open navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <dialog class="nav-drawer" id="nav-drawer" closedby="any" aria-label="Mobile menu">
+    <div class="nav-drawer-header">
+      <span class="brand-name" style="font-size:1.15rem;">Vandanath Studio</span>
+      <button type="button" class="icon-btn" id="mobile-menu-close" aria-label="Close navigation menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <ul class="drawer-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#reels">Reels</a></li>
+      <li><a href="#reviews">Google Reviews</a></li>
+      <li><a href="#about">Our Studio</a></li>
+      <li><a href="#book">WhatsApp Enquiry</a></li>
+    </ul>
+    <div class="drawer-mood-row">
+      <span class="eyebrow">Studio Lighting</span>
+      <div class="mood-strip" role="group" aria-label="Studio lighting mood">
+        <button type="button" class="mood-btn" data-mood-set="golden" aria-pressed="true">Golden</button>
+        <button type="button" class="mood-btn" data-mood-set="candle" aria-pressed="false">Candle</button>
+        <button type="button" class="mood-btn" data-mood-set="daylight" aria-pressed="false">Daylight</button>
+      </div>
+    </div>
+  </dialog>
+
+  <main id="main-content">
+    <!-- ================================================================
+         HERO — Interactive 3D Floating Portfolio Stage
+         ================================================================ -->
+    <section class="hero" id="top" aria-label="Vandanath Studio showcase">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="hero-location">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+            </svg>
+            Kalyan &middot; Available All Over Maharashtra
+          </span>
+
+          <h1 class="hero-title">
+            Timeless stories,
+            <em>crafted in light.</em>
+          </h1>
+
+          <p class="hero-desc">
+            A boutique photography &amp; cinematography studio specializing in Newborn, Maternity, Kids, Traditional Heritage, Family, Lifestyle, Pre-Wedding shoots, and cinematic Reels—captured with patience, warmth, and artistry.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#book" class="btn btn-whatsapp" data-sound="shutter">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.07c-.24.68-1.42 1.3-1.96 1.38-.5.07-1.13.1-1.82-.12-.42-.14-.96-.32-1.65-.62-2.9-1.25-4.79-4.18-4.94-4.37-.15-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.25.6.85 2.08.92 2.23.08.15.13.33.03.53-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.38 1.47.3.15.47.12.64-.07.18-.2.74-.86.94-1.15.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.34.07.13.07.72-.17 1.4z"/>
+              </svg>
+              Book on WhatsApp
+            </a>
+            <a href="#portfolio" class="btn btn-secondary" data-sound="chime">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/><line x1="14.31" y1="8" x2="20.05" y2="17.94"/><line x1="9.69" y1="8" x2="21.17" y2="8"/><line x1="7.38" y1="12" x2="13.12" y2="2.06"/>
+              </svg>
+              Explore Gallery
+            </a>
+          </div>
+
+          <div class="hero-ambient-note">
+            <div class="mood-strip" role="group" aria-label="Change studio lighting mood">
+              <button type="button" class="mood-btn" data-mood-set="golden" aria-pressed="true" title="Warm champagne studio light">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                Golden
+              </button>
+              <button type="button" class="mood-btn" data-mood-set="candle" aria-pressed="false" title="Warm amber candlelight mood">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+                Candle
+              </button>
+              <button type="button" class="mood-btn" data-mood-set="daylight" aria-pressed="false" title="Airy sunlit daylight gallery">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                Daylight
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-trust" aria-label="Studio highlights">
+            <div class="trust-item">
+              <span class="trust-value">
+                5.0
+                <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </span>
+              <span class="trust-label">Google Rating</span>
+            </div>
+            <div class="trust-item">
+              <span class="trust-value">33+</span>
+              <span class="trust-label">Curated Frames</span>
+            </div>
+            <div class="trust-item">
+              <span class="trust-value">5 Reels</span>
+              <span class="trust-label">Motion Showcase</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Perspective Orbiting Hero Stage -->
+        <div class="hero-stage-wrap">
+          <div class="hero-stage" id="hero-stage" aria-roledescription="carousel" aria-label="Featured studio photographs. Drag or use arrows to browse.">
+            <div class="hero-stage-inner" id="hero-stage-inner">
+              <figure class="hero-card" data-slot="0" data-hero-index="0">
+                <img src="assets/images/vs-0008.jpg" alt="Pre-wedding couple embracing under carved sandstone arches" width="933" height="1400" fetchpriority="high">
+                <figcaption class="hero-card-caption">
+                  <div>
+                    <span class="cat">Pre-Wedding</span>
+                    <strong>Palatial Archway Romance</strong>
+                  </div>
+                  <span class="hero-card-num">01</span>
+                </figcaption>
+              </figure>
+              <figure class="hero-card" data-slot="1" data-hero-index="1">
+                <img src="assets/images/vs-0016.jpg" alt="Sleeping newborn nestled in a woven basket wrapped in warm amber fur" width="933" height="1400" fetchpriority="low">
+                <figcaption class="hero-card-caption">
+                  <div>
+                    <span class="cat">Newborn</span>
+                    <strong>Golden Amber Slumber</strong>
+                  </div>
+                  <span class="hero-card-num">02</span>
+                </figcaption>
+              </figure>
+              <figure class="hero-card" data-slot="2" data-hero-index="2">
+                <img src="assets/images/vs-0031.jpg" alt="Overhead maternity portrait surrounded by crimson velvet petals" width="1120" height="1400" fetchpriority="low">
+                <figcaption class="hero-card-caption">
+                  <div>
+                    <span class="cat">Maternity</span>
+                    <strong>Crimson Velvet Bloom</strong>
+                  </div>
+                  <span class="hero-card-num">03</span>
+                </figcaption>
+              </figure>
+              <figure class="hero-card" data-slot="3" data-hero-index="3">
+                <img src="assets/images/vs-0018.jpg" alt="Newborn styled in traditional Maharashtrian Warkari attire with Vitthal idol" width="1120" height="1400" fetchpriority="low">
+                <figcaption class="hero-card-caption">
+                  <div>
+                    <span class="cat">Traditional</span>
+                    <strong>Little Warkari Blessing</strong>
+                  </div>
+                  <span class="hero-card-num">04</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="hero-stage-controls">
+            <button type="button" class="icon-btn" id="hero-prev" aria-label="Previous featured photo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <div class="hero-dots" id="hero-dots" role="tablist" aria-label="Featured photo slides">
+              <button type="button" class="hero-dot is-active" data-goto="0" role="tab" aria-selected="true" aria-label="Show slide 1"></button>
+              <button type="button" class="hero-dot" data-goto="1" role="tab" aria-selected="false" aria-label="Show slide 2"></button>
+              <button type="button" class="hero-dot" data-goto="2" role="tab" aria-selected="false" aria-label="Show slide 3"></button>
+              <button type="button" class="hero-dot" data-goto="3" role="tab" aria-selected="false" aria-label="Show slide 4"></button>
+            </div>
+            <button type="button" class="icon-btn" id="hero-next" aria-label="Next featured photo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SERVICES — 3D Interactive Specialty Cards
+         ================================================================ -->
+    <section class="section" id="services" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <span class="eyebrow">Signature Craft</span>
+          <h2 class="section-title" id="services-heading">Every chapter, framed with <em>patience &amp; soul.</em></h2>
+          <p class="section-lead">From a newborn's very first week to vibrant Maharashtrian heritage themes, maternity glows, and cinematic pre-wedding films—every session is calm, unhurried, and tailored around your family.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card tilt-card reveal-on-scroll">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12h.01M15 12h.01M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/></svg>
+            </div>
+            <h3>Newborn Sessions</h3>
+            <p>Warm, baby-led sessions inside our cozy, sanitized Kalyan studio with soft wraps, woven props, and unhurried comfort breaks.</p>
+            <button type="button" class="service-link" data-prefill-service="Newborn Shoot">
+              Enquire Now
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </button>
+          </article>
+
+          <article class="service-card tilt-card reveal-on-scroll">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+            <h3>Maternity Editorial</h3>
+            <p>Dramatic studio drapery, sculpted key lighting, and intimate editorial portraits celebrating motherhood before your world changes forever.</p>
+            <button type="button" class="service-link" data-prefill-service="Maternity Shoot">
+              Enquire Now
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </button>
+          </article>
+
+          <article class="service-card tilt-card reveal-on-scroll">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg>
+            </div>
+            <h3>Traditional &amp; Heritage</h3>
+            <p>Iconic Maharashtrian styling—Warkari, Ekadashi, Navratri, Paithani, and Janmashtami concepts crafted with authentic sacred props.</p>
+            <button type="button" class="service-link" data-prefill-service="Traditional / Theme Shoot">
+              Enquire Now
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </button>
+          </article>
+
+          <article class="service-card tilt-card reveal-on-scroll">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>Kids &amp; Family Portraits</h3>
+            <p>Playful milestone shoots, candid outdoor moments, sibling hugs, and timeless monochrome parent-child portraits to hang forever.</p>
+            <button type="button" class="service-link" data-prefill-service="Kids / Family Portrait">
+              Enquire Now
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </button>
+          </article>
+
+          <article class="service-card tilt-card reveal-on-scroll">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </div>
+            <h3>Pre-Wedding &amp; Lifestyle</h3>
+            <p>Romantic destination and heritage architecture storytelling available across Kalyan, Mumbai, Thane, Pune, Lonavala, and all of Maharashtra.</p>
+            <button type="button" class="service-link" data-prefill-service="Pre-Wedding Shoot">
+              Enquire Now
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </button>
+          </article>
+
+          <article class="service-card tilt-card reveal-on-scroll">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.5"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><polygon points="10 8 15 12 10 16 10 8" fill="currentColor"/></svg>
+            </div>
+            <h3>Reels &amp; Cinematography</h3>
+            <p>Stabilized gimbal videography, color-graded vertical Instagram reels, and keepsake highlight films that turn fleeting smiles into cinema.</p>
+            <button type="button" class="service-link" data-prefill-service="Reels & Videography">
+              Enquire Now
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         3D PORTFOLIO GALLERY — Real Studio Photographs
+         ================================================================ -->
+    <section class="section" id="portfolio" aria-labelledby="portfolio-heading">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <span class="eyebrow">Selected Works</span>
+          <h2 class="section-title" id="portfolio-heading">Captured moments in <em>3D depth.</em></h2>
+          <p class="section-lead">Move across any frame to tilt it under the studio key light. Tap to inspect full resolution with shutter audio, browse with arrow keys, or enquire about recreating a similar look.</p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-tabs" role="group" aria-label="Filter portfolio by shoot category" id="gallery-filters">
+            <button type="button" class="filter-tab" data-filter="all" aria-pressed="true">All Works</button>
+            <button type="button" class="filter-tab" data-filter="newborn" aria-pressed="false">Newborn</button>
+            <button type="button" class="filter-tab" data-filter="maternity" aria-pressed="false">Maternity</button>
+            <button type="button" class="filter-tab" data-filter="traditional" aria-pressed="false">Traditional &amp; Heritage</button>
+            <button type="button" class="filter-tab" data-filter="family" aria-pressed="false">Kids &amp; Family</button>
+            <button type="button" class="filter-tab" data-filter="prewedding" aria-pressed="false">Pre-Wedding</button>
+          </div>
+          <span class="gallery-count" id="gallery-count" aria-live="polite">33 photographs</span>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid"></div>
+
+        <div class="gallery-more-wrap">
+          <button type="button" class="btn btn-secondary" id="gallery-toggle-all" hidden>View Full Archive</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CINEMA REELS — 5 Real Studio MP4 Reels
+         ================================================================ -->
+    <section class="section reels-section" id="reels" aria-labelledby="reels-heading">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <span class="eyebrow">Motion &amp; Reels</span>
+          <h2 class="section-title" id="reels-heading">Stories built to <em>move &amp; echo.</em></h2>
+          <p class="section-lead">Play our latest vertical studio reels right here with audio controls, or open them in our theater viewer. Love the pacing? Book a custom reel shoot for your celebration.</p>
+        </div>
+
+        <div class="reels-track" id="reels-track" aria-label="Horizontal reel showcase"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         GOOGLE REVIEWS — Verified 5★ Testimonials + Real Screenshot Proof
+         ================================================================ -->
+    <section class="section" id="reviews" aria-labelledby="reviews-heading">
+      <div class="container">
+        <div class="section-header is-centered reveal-on-scroll">
+          <span class="eyebrow">Client Love</span>
+          <h2 class="section-title" id="reviews-heading">Trusted by families across <em>Kalyan &amp; beyond.</em></h2>
+          <p class="section-lead">Every single review below comes directly from verified Google clients—celebrating our gentle newborn handling, Maharashtrian styling, and warm unhurried care.</p>
+          <div class="rating-summary" aria-label="5.0 out of 5 stars based on 7 Google reviews">
+            <span class="stars" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </span>
+            <strong>5.0 / 5.0</strong>
+            <span>&middot; 7 Verified Google Reviews</span>
+          </div>
+        </div>
+
+        <div class="reviews-switch" role="group" aria-label="Choose review display format">
+          <button type="button" class="filter-tab" id="rev-view-cards" aria-pressed="true">Client Stories</button>
+          <button type="button" class="filter-tab" id="rev-view-shots" aria-pressed="false">Original Screenshots</button>
+        </div>
+
+        <div class="reviews-grid" id="reviews-grid"></div>
+        <div class="review-shots-grid" id="review-shots-grid" hidden></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         ABOUT / STUDIO STORY — Authentic Behind The Lens
+         ================================================================ -->
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <div class="container story-grid">
+        <div class="story-visual reveal-on-scroll">
+          <div class="story-frame tilt-card">
+            <img src="assets/images/vs-0005.jpg" alt="Vandanath Studio filmmaker operating a stabilized cinema camera on a gimbal" width="1400" height="1108" loading="lazy">
+          </div>
+          <div class="story-floating-note">
+            <strong>Shubham &amp; Shashank</strong>
+            <span>Praised by families for gentle patience, lighting mastery, and stress-free baby shoots.</span>
+          </div>
+        </div>
+
+        <div class="reveal-on-scroll">
+          <span class="eyebrow">Behind The Lens</span>
+          <h2 class="section-title" id="about-heading">A calm home-studio built for <em>genuine emotion.</em></h2>
+          <p class="section-lead" style="margin-top:1rem;">
+            Tucked in Beturkar Pada, Kalyan, Vandanath Studio was created to feel warm, unhurried, and comforting—especially for newborns, new mothers, and little ones. We pause whenever your baby needs a cuddle or feed, never rushing the magic.
+          </p>
+          <p class="section-lead" style="margin-top:0.85rem;">
+            Whether you visit our equipped Kalyan studio for a themed Maharashtrian milestone portrait or invite our team on location anywhere across Maharashtra for a pre-wedding film, you get top-notch craft at honest, transparent pricing.
+          </p>
+
+          <div class="story-details">
+            <div class="detail-block">
+              <strong>Studio Address</strong>
+              <span>Bhoir Colony, Durga Nagar, Beturkar Pada, Kalyan, Maharashtra 421301</span>
+            </div>
+            <div class="detail-block">
+              <strong>Travel Coverage</strong>
+              <span>Available all over Maharashtra—home sessions &amp; outdoor destinations</span>
+            </div>
+            <div class="detail-block">
+              <strong>Specialties</strong>
+              <span>Newborn, Maternity, Kids, Family, Lifestyle, Pre-Wedding &amp; Reels</span>
+            </div>
+            <div class="detail-block">
+              <strong>Direct Line</strong>
+              <a href="tel:+919096122494">+91 90961 22494</a>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:0.85rem;">
+            <a href="https://www.instagram.com/vandanathstudio?utm_source=ig_web_button_share_sheet&amp;avpt=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
+              </svg>
+              Follow @vandanathstudio
+            </a>
+            <a href="#book" class="btn btn-primary">Reserve Your Date</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         WHATSAPP ORDER & ENQUIRY FORM
+         ================================================================ -->
+    <section class="section" id="book" aria-labelledby="book-heading">
+      <div class="container booking-grid">
+        <div class="booking-info reveal-on-scroll">
+          <div class="section-header" style="margin-block-end:0;">
+            <span class="eyebrow">Direct Booking</span>
+            <h2 class="section-title" id="book-heading">Let&rsquo;s plan your next <em>unforgettable shoot.</em></h2>
+            <p class="section-lead">Fill in a few quick details and we&rsquo;ll prepare a ready-to-send WhatsApp enquiry straight to Vandanath Studio for instant availability and packages.</p>
+          </div>
+
+          <ul class="contact-list">
+            <li class="contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <div>
+                <strong>Call / WhatsApp</strong>
+                <a href="tel:+919096122494">+91 90961 22494</a>
+              </div>
+            </li>
+            <li class="contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <div>
+                <strong>Studio Location</strong>
+                <span>Bhoir Colony, Durga Nagar, Beturkar Pada, Kalyan, Maharashtra 421301</span>
+              </div>
+            </li>
+            <li class="contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+              <div>
+                <strong>Instagram</strong>
+                <a href="https://www.instagram.com/vandanathstudio?utm_source=ig_web_button_share_sheet&amp;avpt=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer">@vandanathstudio</a>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="booking-form-card reveal-on-scroll">
+          <div class="ref-chip" id="selected-ref-chip" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            <span id="selected-ref-text">Reference style</span>
+            <button type="button" id="clear-ref-btn" aria-label="Remove selected reference style">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+
+          <form id="whatsapp-form" action="https://wa.me/919096122494" method="GET" aria-labelledby="book-heading">
+            <div class="form-grid">
+              <div class="field">
+                <label for="client-name">Your Full Name <span class="req" aria-hidden="true">*</span></label>
+                <span id="name-hint" class="hint">How should we address you?</span>
+                <input type="text" id="client-name" name="name" autocomplete="name" required minlength="2" maxlength="80" placeholder="e.g., Priya Kulkarni" aria-describedby="name-hint" data-error="name-error" enterkeyhint="next">
+                <div id="name-error" class="error-msg">Please enter your full name (at least 2 characters).</div>
+              </div>
+
+              <div class="field">
+                <label for="client-phone">WhatsApp / Phone <span class="req" aria-hidden="true">*</span></label>
+                <span id="phone-hint" class="hint">10-digit Indian mobile number</span>
+                <input type="tel" id="client-phone" name="phone" autocomplete="tel" inputmode="numeric" required pattern="[0-9+\-\s]{10,15}" placeholder="e.g., 9876543210" aria-describedby="phone-hint" data-error="phone-error" enterkeyhint="next">
+                <div id="phone-error" class="error-msg">Please enter a valid 10-digit phone number.</div>
+              </div>
+
+              <div class="field">
+                <label for="shoot-service">Shoot Category <span class="req" aria-hidden="true">*</span></label>
+                <span id="service-hint" class="hint">Choose the session type</span>
+                <select id="shoot-service" name="service" required aria-describedby="service-hint" data-error="service-error">
+                  <option value="">Select a shoot type…</option>
+                  <option value="Newborn Shoot">Newborn Shoot</option>
+                  <option value="Maternity Shoot">Maternity Shoot</option>
+                  <option value="Traditional / Theme Shoot">Traditional &amp; Theme Shoot (Warkari / Festive)</option>
+                  <option value="Kids / Family Portrait">Kids &amp; Family Portrait</option>
+                  <option value="Lifestyle Shoot">Lifestyle Shoot</option>
+                  <option value="Pre-Wedding Shoot">Pre-Wedding Shoot</option>
+                  <option value="Reels & Videography">Reels &amp; Videography</option>
+                  <option value="Custom Package">Custom Photo + Video Package</option>
+                </select>
+                <div id="service-error" class="error-msg">Please select a shoot category.</div>
+              </div>
+
+              <div class="field">
+                <label for="shoot-date">Preferred Date</label>
+                <span id="date-hint" class="hint">Tentative date or month</span>
+                <input type="date" id="shoot-date" name="date" aria-describedby="date-hint" enterkeyhint="next">
+              </div>
+
+              <div class="field">
+                <label for="shoot-location">City / Location <span class="req" aria-hidden="true">*</span></label>
+                <span id="loc-hint" class="hint">Kalyan Studio or anywhere in Maharashtra</span>
+                <input type="text" id="shoot-location" name="location" list="maharashtra-cities" required placeholder="e.g., Kalyan Studio, Thane, Pune" aria-describedby="loc-hint" data-error="loc-error" enterkeyhint="next">
+                <datalist id="maharashtra-cities">
+                  <option value="Vandanath Studio, Kalyan"></option>
+                  <option value="Home Session, Kalyan"></option>
+                  <option value="Dombivli"></option>
+                  <option value="Thane"></option>
+                  <option value="Mumbai"></option>
+                  <option value="Navi Mumbai"></option>
+                  <option value="Pune"></option>
+                  <option value="Lonavala"></option>
+                  <option value="Nashik"></option>
+                  <option value="Alibaug"></option>
+                </datalist>
+                <div id="loc-error" class="error-msg">Please enter your preferred city or studio location.</div>
+              </div>
+
+              <div class="field">
+                <label for="shoot-budget">Estimated Package Range</label>
+                <span id="budget-hint" class="hint">Optional — helps tailor options</span>
+                <select id="shoot-budget" name="budget" aria-describedby="budget-hint">
+                  <option value="Please share packages">Share studio packages</option>
+                  <option value="Essential Studio Session">Essential Studio Session</option>
+                  <option value="Signature Photo + Reel">Signature Photo + Reel</option>
+                  <option value="Full Outdoor / Destination">Full Outdoor / Destination</option>
+                </select>
+              </div>
+
+              <div class="field is-full">
+                <label for="shoot-notes">Tell Us About Your Vision</label>
+                <span id="notes-hint" class="hint">Baby&rsquo;s age, theme ideas, outfit notes, or number of people</span>
+                <textarea id="shoot-notes" name="notes" maxlength="600" placeholder="e.g., Looking for a traditional Warkari newborn shoot for our 3-month-old baby boy with a short reel…" aria-describedby="notes-hint" enterkeyhint="done"></textarea>
+              </div>
+            </div>
+
+            <div class="wa-preview" id="wa-preview" aria-live="off">
+              <strong>WhatsApp Message Preview</strong>
+              <span id="wa-preview-text">Hello Vandanath Studio! I would like to enquire about a photoshoot.</span>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-whatsapp" id="wa-submit-btn">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.07c-.24.68-1.42 1.3-1.96 1.38-.5.07-1.13.1-1.82-.12-.42-.14-.96-.32-1.65-.62-2.9-1.25-4.79-4.18-4.94-4.37-.15-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.25.6.85 2.08.92 2.23.08.15.13.33.03.53-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.38 1.47.3.15.47.12.64-.07.18-.2.74-.86.94-1.15.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.34.07.13.07.72-.17 1.4z"/>
+                </svg>
+                Send Enquiry on WhatsApp
+              </button>
+              <button type="button" class="btn btn-secondary" id="copy-wa-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copy Message
+              </button>
+            </div>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="#top" class="brand">
+            <span class="brand-mark">
+              <img src="assets/images/vs-logo.jpg" alt="Vandanath Studio" width="40" height="40" loading="lazy">
+            </span>
+            <span class="brand-text">
+              <span class="brand-name">Vandanath Studio</span>
+              <span class="brand-sub">Est. Kalyan &middot; Maharashtra</span>
+            </span>
+          </a>
+          <p>Capturing newborns, motherhood, heritage traditions, families, and love stories with warmth, patience, and cinematic light across Maharashtra.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Explore</h3>
+          <ul class="footer-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#portfolio">Portfolio Gallery</a></li>
+            <li><a href="#reels">Reels &amp; Motion</a></li>
+            <li><a href="#reviews">Google Reviews</a></li>
+            <li><a href="#book">Book Your Shoot</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Connect</h3>
+          <ul class="footer-links">
+            <li><a href="https://wa.me/919096122494" target="_blank" rel="noopener noreferrer">WhatsApp: +91 90961 22494</a></li>
+            <li><a href="tel:+919096122494">Call: 09096122494</a></li>
+            <li><a href="https://www.instagram.com/vandanathstudio?utm_source=ig_web_button_share_sheet&amp;avpt=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer">Instagram @vandanathstudio</a></li>
+            <li><span>Kalyan, Maharashtra 421301</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="footer-year">2026</span> Vandanath Studio. All rights reserved.</span>
+        <span>Crafted with warm light &amp; interactive 3D depth.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Persistent Quick WhatsApp Button -->
+  <a href="https://wa.me/919096122494?text=Hello%20Vandanath%20Studio!%20I%20saw%20your%20portfolio%20website%20and%20would%20like%20to%20enquire%20about%20a%20photoshoot." target="_blank" rel="noopener noreferrer" class="wa-float" aria-label="Chat with Vandanath Studio on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.07c-.24.68-1.42 1.3-1.96 1.38-.5.07-1.13.1-1.82-.12-.42-.14-.96-.32-1.65-.62-2.9-1.25-4.79-4.18-4.94-4.37-.15-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.25.6.85 2.08.92 2.23.08.15.13.33.03.53-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.38 1.47.3.15.47.12.64-.07.18-.2.74-.86.94-1.15.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.34.07.13.07.72-.17 1.4z"/>
+    </svg>
+  </a>
+
+  <!-- Native Accessible Photo Lightbox Dialog -->
+  <dialog id="photo-lightbox" closedby="any" aria-labelledby="lightbox-title">
+    <div class="lightbox-shell">
+      <div class="lightbox-media">
+        <img id="lightbox-img" src="" alt="">
+        <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous photo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px;" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next photo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px;" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+      <div class="lightbox-info">
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close photo viewer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+        <span class="eyebrow" id="lightbox-cat">Category</span>
+        <h2 id="lightbox-title">Photo Title</h2>
+        <p id="lightbox-desc"></p>
+        <div class="lightbox-meta-line" id="lightbox-counter">1 / 33</div>
+        <div class="lightbox-actions">
+          <button type="button" class="btn btn-whatsapp" id="lightbox-enquire">
+            Book This Style on WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Native Accessible Reel Theater Dialog -->
+  <dialog id="reel-lightbox" closedby="any" aria-labelledby="reel-modal-title">
+    <div class="lightbox-shell">
+      <div class="lightbox-media">
+        <video id="reel-modal-video" controls playsinline preload="metadata"></video>
+      </div>
+      <div class="lightbox-info">
+        <button type="button" class="lightbox-close" id="reel-modal-close" aria-label="Close reel viewer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+        <span class="eyebrow">Studio Reel</span>
+        <h2 id="reel-modal-title">Reel Title</h2>
+        <p id="reel-modal-desc"></p>
+        <div class="lightbox-actions">
+          <button type="button" class="btn btn-whatsapp" id="reel-modal-enquire">
+            Request Similar Reel Shoot
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Native Accessible Review Proof Dialog -->
+  <dialog id="proof-dialog" closedby="any" aria-labelledby="proof-title">
+    <div class="proof-dialog-body">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;">
+        <h2 id="proof-title" style="margin:0;font-family:var(--font-display);font-size:1.55rem;">Verified Google Review</h2>
+        <button type="button" class="icon-btn" id="proof-close" aria-label="Close screenshot viewer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <img id="proof-img" src="" alt="Original Google review screenshot">
+    </div>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
