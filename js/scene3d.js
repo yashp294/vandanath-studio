@@ -96,34 +96,34 @@ export class StudioScene3D {
 
     const darkRingMat = new THREE.MeshStandardMaterial({
       color: PALETTE.ringDark,
-      metalness: 0.72,
-      roughness: 0.36,
+      metalness: 0.55,
+      roughness: 0.5,
       transparent: true,
-      opacity: 0.28,
+      opacity: 0.12,
     });
 
     const goldRingMat = new THREE.MeshStandardMaterial({
       color: PALETTE.ringGold,
-      metalness: 0.88,
-      roughness: 0.28,
+      metalness: 0.72,
+      roughness: 0.36,
       transparent: true,
-      opacity: 0.62,
+      opacity: 0.34,
     });
 
     const stoneRingMat = new THREE.MeshStandardMaterial({
       color: PALETTE.ringStone,
-      metalness: 0.5,
-      roughness: 0.55,
+      metalness: 0.35,
+      roughness: 0.65,
       transparent: true,
-      opacity: 0.26,
+      opacity: 0.14,
     });
 
     const bladeMat = new THREE.MeshStandardMaterial({
       color: PALETTE.bladeColor,
-      metalness: 0.22,
-      roughness: 0.68,
+      metalness: 0.15,
+      roughness: 0.78,
       transparent: true,
-      opacity: 0.22,
+      opacity: 0.14,
       side: THREE.DoubleSide,
     });
 

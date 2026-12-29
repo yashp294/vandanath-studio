@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=3">
+  <link rel="stylesheet" href="css/styles.css?v=4">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -218,7 +218,7 @@
     <!-- ================================================================
          SERVICES — Soft Stone Beige Band
          ================================================================ -->
-    <section class="section section--stone" id="services" aria-labelledby="services-heading">
+    <section class="section section--linen" id="services" aria-labelledby="services-heading">
       <div class="container">
         <div class="section-header reveal-on-scroll">
           <span class="eyebrow">Signature Craft</span>
@@ -336,7 +336,7 @@
     <!-- ================================================================
          CINEMA REELS — Soft Black Band, Continuously Playing & Clean Controls
          ================================================================ -->
-    <section class="section section--dark" id="reels" aria-labelledby="reels-heading">
+    <section class="section section--cinema" id="reels" aria-labelledby="reels-heading">
       <div class="container">
         <div class="reels-head-row reveal-on-scroll">
           <div class="section-header" style="margin-block-end:0;">
@@ -366,7 +366,7 @@
         <div class="section-header is-centered reveal-on-scroll">
           <span class="eyebrow">Client Love</span>
           <h2 class="section-title" id="reviews-heading">Trusted by families across <em>Kalyan &amp; beyond.</em></h2>
-          <p class="section-lead">Every review below comes directly from verified Google clients—celebrating our gentle newborn handling, Maharashtrian styling, and warm unhurried care.</p>
+          <p class="section-lead">Every review below comes directly from verified Google clients—rolling continuously like a cinema reel. Hover or pause on any frame to read at your own pace.</p>
           <div class="rating-summary" aria-label="5.0 out of 5 stars based on 7 Google reviews">
             <span class="stars" aria-hidden="true">
               <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
@@ -379,15 +379,27 @@
             <span>&middot; 7 Verified Google Reviews</span>
           </div>
         </div>
+      </div>
 
-        <div class="reviews-grid" id="reviews-grid"></div>
+      <!-- Rolling 35mm Cinema Cassette Filmstrip -->
+      <div class="cassette-stage" aria-label="Rolling Google reviews filmstrip. Hover to pause.">
+        <div class="cassette-sprockets" aria-hidden="true"></div>
+        <div class="cassette-viewport">
+          <div class="cassette-track" id="cassette-track"></div>
+        </div>
+        <div class="cassette-sprockets" aria-hidden="true"></div>
+        <div class="cassette-footer-bar" aria-hidden="true">
+          <svg class="cassette-reel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><circle cx="12" cy="6.8" r="1.1"/><circle cx="12" cy="17.2" r="1.1"/><circle cx="6.8" cy="12" r="1.1"/><circle cx="17.2" cy="12" r="1.1"/></svg>
+          <span>Vandanath Studio &middot; Client Stories Reel &middot; Hover to Pause</span>
+          <svg class="cassette-reel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><circle cx="12" cy="6.8" r="1.1"/><circle cx="12" cy="17.2" r="1.1"/><circle cx="6.8" cy="12" r="1.1"/><circle cx="17.2" cy="12" r="1.1"/></svg>
+        </div>
       </div>
     </section>
 
     <!-- ================================================================
          ABOUT / BEHIND THE LENS — Clean Editorial Layout (No Photo)
          ================================================================ -->
-    <section class="section section--stone" id="about" aria-labelledby="about-heading">
+    <section class="section section--linen" id="about" aria-labelledby="about-heading">
       <div class="container story-layout">
         <div class="story-narrative reveal-on-scroll">
           <span class="eyebrow">Behind The Lens</span>
@@ -440,37 +452,10 @@
     </section>
 
     <!-- ================================================================
-         GOOGLE MAPS + WHATSAPP ENQUIRY — Ivory Cream Canvas
+         WHATSAPP ENQUIRY FORM (#book lands directly here!)
          ================================================================ -->
     <section class="section" id="book" aria-labelledby="book-heading">
       <div class="container">
-        <div class="location-card reveal-on-scroll" id="location" aria-label="Vandanath Studio location on Google Maps">
-          <div class="map-frame-wrap">
-            <iframe
-              title="Vandanath Studio Kalyan location on Google Maps"
-              src="https://maps.google.com/maps?q=19.2492091,73.1301072+(Vandanath+Studio)&amp;z=16&amp;output=embed"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-              allowfullscreen>
-            </iframe>
-          </div>
-          <div class="location-panel">
-            <span class="eyebrow">Visit The Studio</span>
-            <h3>Find us in Kalyan, Maharashtra.</h3>
-            <p>Bhoir Colony, Durga Nagar, Beturkar Pada, Kalyan, Maharashtra 421301</p>
-            <p>Cozy, sanitized indoor setup with full lighting gear—plus home &amp; destination shoots available all over Maharashtra.</p>
-            <span class="location-coords">19.2492&deg; N, 73.1301&deg; E</span>
-            <div class="location-actions">
-              <a href="https://maps.app.goo.gl/JFjojrh14mmVNya29" target="_blank" rel="noopener noreferrer" class="btn btn-light">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
-                </svg>
-                Open in Google Maps
-              </a>
-            </div>
-          </div>
-        </div>
-
         <div class="booking-grid">
           <div class="booking-info reveal-on-scroll">
             <div class="section-header" style="margin-block-end:0;">
@@ -490,8 +475,8 @@
               <li class="contact-item">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                 <div>
-                  <strong>Google Maps Directions</strong>
-                  <a href="https://maps.app.goo.gl/JFjojrh14mmVNya29" target="_blank" rel="noopener noreferrer">Bhoir Colony, Durga Nagar, Beturkar Pada, Kalyan 421301</a>
+                  <strong>Studio Directions</strong>
+                  <a href="#location">View interactive map below</a>
                 </div>
               </li>
               <li class="contact-item">
@@ -608,6 +593,40 @@
         </div>
       </div>
     </section>
+
+    <!-- ================================================================
+         GOOGLE MAPS — Dedicated Location Section Below Booking Form
+         ================================================================ -->
+    <section class="section section--linen" id="location" aria-label="Vandanath Studio location on Google Maps">
+      <div class="container">
+        <div class="location-card reveal-on-scroll">
+          <div class="map-frame-wrap">
+            <iframe
+              title="Vandanath Studio Kalyan location on Google Maps"
+              src="https://maps.google.com/maps?q=19.2492091,73.1301072+(Vandanath+Studio)&amp;z=16&amp;output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="location-panel">
+            <span class="eyebrow">Visit The Studio</span>
+            <h3>Find us in Kalyan, Maharashtra.</h3>
+            <p>Bhoir Colony, Durga Nagar, Beturkar Pada, Kalyan, Maharashtra 421301</p>
+            <p>Cozy, sanitized indoor setup with full lighting gear—plus home &amp; destination shoots available all over Maharashtra.</p>
+            <span class="location-coords">19.2492&deg; N, 73.1301&deg; E</span>
+            <div class="location-actions">
+              <a href="https://maps.app.goo.gl/JFjojrh14mmVNya29" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                </svg>
+                Open in Google Maps
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Soft Black Anchor Footer -->
@@ -712,6 +731,6 @@
     </div>
   </dialog>
 
-  <script type="module" src="js/app.js?v=3"></script>
+  <script type="module" src="js/app.js?v=4"></script>
 </body>
 </html>

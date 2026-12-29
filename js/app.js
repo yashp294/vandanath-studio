@@ -574,14 +574,20 @@ document.getElementById('reel-modal-enquire').addEventListener('click', () => {
 });
 
 /* ==========================================================================
-   Verified Google Reviews (Clean Stories Only)
+   Verified Google Reviews — Seamless 35mm Cinema Cassette Rolling Strip
    ========================================================================== */
-const reviewsGrid = document.getElementById('reviews-grid');
+const cassetteTrack = document.getElementById('cassette-track');
 
-REVIEWS.forEach((rev) => {
+function createFilmReviewCard(rev, index, isDuplicate = false) {
   const card = document.createElement('article');
-  card.className = 'review-card tilt-card';
+  card.className = 'film-review-card';
+  if (isDuplicate) card.setAttribute('aria-hidden', 'true');
+  const frameNum = String((index % REVIEWS.length) + 1).padStart(2, '0');
   card.innerHTML = `
+    <div class="film-frame-top">
+      <span class="film-frame-num">FRAME ${frameNum}</span>
+      <span>${rev.tag}</span>
+    </div>
     <div class="review-head">
       <span class="review-avatar" aria-hidden="true">${rev.initials}</span>
       <div class="review-author">
@@ -593,13 +599,17 @@ REVIEWS.forEach((rev) => {
     <span class="stars" aria-label="5 out of 5 stars">${STAR_SVG.repeat(5)}</span>
     <p class="review-quote">&ldquo;${rev.quote}&rdquo;</p>
     <div class="review-foot">
-      <span>${rev.tag}</span>
-      <span class="review-verified">Verified Google Review</span>
+      <span>Kalyan &middot; Google</span>
+      <span class="review-verified">Verified 5.0&#9733;</span>
     </div>
   `;
-  bind3DTilt(card, 5);
-  reviewsGrid.appendChild(card);
-});
+  return card;
+}
+
+if (cassetteTrack) {
+  REVIEWS.forEach((rev, i) => cassetteTrack.appendChild(createFilmReviewCard(rev, i, false)));
+  REVIEWS.forEach((rev, i) => cassetteTrack.appendChild(createFilmReviewCard(rev, i, true)));
+}
 
 /* ==========================================================================
    WhatsApp Order / Enquiry Form + Delayed ARIA Validation
