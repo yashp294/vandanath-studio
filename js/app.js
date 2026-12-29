@@ -126,7 +126,42 @@ const state = {
 
 const INITIAL_GALLERY_CAP = 12;
 
-new StudioScene3D(document.getElementById('studio-canvas'));
+let currentTheme = 'light';
+try {
+  const saved = localStorage.getItem('vs_theme');
+  if (saved === 'dark' || saved === 'light') currentTheme = saved;
+} catch (_) {}
+
+const scene3d = new StudioScene3D(document.getElementById('studio-canvas'), currentTheme);
+
+const themeToggleBtn = document.getElementById('theme-toggle');
+
+function applyTheme(theme) {
+  currentTheme = theme;
+  if (theme === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  } else {
+    document.documentElement.removeAttribute('data-theme');
+  }
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#15120F' : '#F2EAE1');
+  if (themeToggleBtn) {
+    const isDark = theme === 'dark';
+    themeToggleBtn.setAttribute('aria-pressed', String(isDark));
+    themeToggleBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to night mode');
+  }
+  scene3d.setTheme(theme);
+  try { localStorage.setItem('vs_theme', theme); } catch (_) {}
+}
+
+applyTheme(currentTheme);
+
+if (themeToggleBtn) {
+  themeToggleBtn.addEventListener('click', () => {
+    applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+    studioAudio.playChime(currentTheme === 'dark' ? 392.0 : 587.33);
+  });
+}
 
 function triggerShutterFlash() {
   const el = document.getElementById('shutter-flash');
@@ -622,7 +657,6 @@ const dateInput = document.getElementById('shoot-date');
 const locationInput = document.getElementById('shoot-location');
 const budgetInput = document.getElementById('shoot-budget');
 const notesInput = document.getElementById('shoot-notes');
-const waPreviewText = document.getElementById('wa-preview-text');
 const formStatus = document.getElementById('form-status');
 const refChip = document.getElementById('selected-ref-chip');
 const refText = document.getElementById('selected-ref-text');
@@ -647,16 +681,6 @@ function buildWhatsAppMessage() {
   return lines.join('\n');
 }
 
-function updatePreview() {
-  waPreviewText.textContent = buildWhatsAppMessage();
-}
-
-[nameInput, phoneInput, serviceInput, dateInput, locationInput, budgetInput, notesInput].forEach((el) => {
-  el.addEventListener('input', updatePreview);
-  el.addEventListener('change', updatePreview);
-});
-updatePreview();
-
 function prefillBooking(service, reference = '') {
   if (service) serviceInput.value = service;
   state.selectedReference = reference;
@@ -666,7 +690,6 @@ function prefillBooking(service, reference = '') {
   } else {
     refChip.hidden = true;
   }
-  updatePreview();
   studioAudio.playChime(587.33);
   document.getElementById('book').scrollIntoView({ behavior: 'smooth', block: 'start' });
   setTimeout(() => nameInput.focus({ preventScroll: true }), 450);
@@ -679,7 +702,6 @@ document.querySelectorAll('[data-prefill-service]').forEach((btn) => {
 document.getElementById('clear-ref-btn').addEventListener('click', () => {
   state.selectedReference = '';
   refChip.hidden = true;
-  updatePreview();
   studioAudio.playTick();
 });
 

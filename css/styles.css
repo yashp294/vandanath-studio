@@ -1899,27 +1899,6 @@ main, header, footer {
   place-items: center;
 }
 
-.wa-preview {
-  margin-top: 1.25rem;
-  padding: 1rem 1.15rem;
-  border-radius: var(--radius-sm);
-  background: var(--linen);
-  border: 1px dashed var(--border-warm);
-  font-size: 0.82rem;
-  color: var(--umber);
-  white-space: pre-wrap;
-  line-height: 1.55;
-}
-
-.wa-preview strong {
-  display: block;
-  font-size: 0.69rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--leather);
-  margin-bottom: 0.35rem;
-}
-
 .form-actions {
   display: flex;
   flex-direction: column;
@@ -2348,6 +2327,12 @@ dialog::backdrop {
   .film-review-card {
     flex-basis: 82vw;
   }
+  .cassette-footer-bar {
+    font-size: 0.58rem;
+    letter-spacing: 0.16em;
+    padding-inline: 1rem;
+    text-align: center;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2361,3 +2346,271 @@ dialog::backdrop {
     opacity: 0;
   }
 }
+
+/* ==========================================================================
+   Night Edition — Warm Espresso, Charcoal, Ivory & Antique Gold Dark Mode
+   ========================================================================== */
+body,
+.site-header,
+.section--linen,
+.service-card,
+.story-facts-panel,
+.booking-form-card,
+.contact-item,
+.location-card,
+.location-panel,
+.rating-summary,
+.film-review-card {
+  transition: background-color 0.42s var(--ease-out), color 0.35s var(--ease-out), border-color 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+}
+
+.theme-toggle {
+  flex-shrink: 0;
+}
+
+.contact-item {
+  cursor: pointer;
+}
+
+.contact-item strong,
+.contact-item span {
+  display: block;
+}
+
+[data-theme="dark"] {
+  --ivory: #15120F;
+  --paper: #1F1A16;
+  --linen: #1B1713;
+  --stone-soft: #2A241E;
+  --stone: #C4B6A6;
+  --taupe: #A79888;
+  --umber: #E4D9CB;
+  --leather: #C4A270;
+  --black: #F5EFE7;
+  --gold: #C4A270;
+  --forest-cta: #365F47;
+  --forest-cta-hover: #284936;
+  --border-hairline: rgba(204, 191, 176, 0.16);
+  --border-warm: rgba(204, 191, 176, 0.28);
+  --shadow-soft: 0 18px 46px rgba(0, 0, 0, 0.38);
+  --shadow-elevated: 0 28px 70px rgba(0, 0, 0, 0.5);
+  --error: #F28B82;
+  --error-bg: rgba(242, 139, 130, 0.12);
+  --valid: #8BC9A3;
+  color-scheme: dark;
+}
+
+[data-theme="dark"] .site-header {
+  background: rgba(21, 18, 15, 0.9);
+}
+
+[data-theme="dark"] .site-header.is-scrolled {
+  background: rgba(21, 18, 15, 0.97);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.36);
+}
+
+[data-theme="dark"] .studio-ambient {
+  background:
+    radial-gradient(620px circle at var(--spot-x) var(--spot-y), rgba(196, 162, 112, 0.085), transparent 72%),
+    radial-gradient(940px ellipse at 12% 8%, rgba(168, 137, 92, 0.11), transparent 64%),
+    radial-gradient(840px ellipse at 90% 78%, rgba(50, 34, 26, 0.28), transparent 60%);
+}
+
+[data-theme="dark"] #studio-canvas {
+  opacity: 0.85;
+}
+
+[data-theme="dark"] .brand-mark {
+  background: #F2EAE1;
+  border-color: rgba(196, 162, 112, 0.48);
+}
+
+[data-theme="dark"] .btn-primary {
+  background: var(--gold);
+  color: #14100C;
+  border-color: var(--gold);
+}
+
+[data-theme="dark"] .btn-primary:hover {
+  background: #D9BA8A;
+  border-color: #D9BA8A;
+  color: #14100C;
+}
+
+[data-theme="dark"] .btn-secondary {
+  color: #F5EFE7;
+  border-color: rgba(204, 191, 176, 0.36);
+}
+
+[data-theme="dark"] .btn-secondary:hover {
+  background: #F2EAE1;
+  color: #14100C;
+  border-color: #F2EAE1;
+}
+
+[data-theme="dark"] .filter-tab {
+  color: #D8CCC0;
+  border-color: rgba(204, 191, 176, 0.24);
+}
+
+[data-theme="dark"] .filter-tab[aria-pressed="true"] {
+  background: var(--gold);
+  color: #14100C;
+  border-color: var(--gold);
+}
+
+[data-theme="dark"] .hero-dot.is-active {
+  background: var(--gold);
+}
+
+[data-theme="dark"] .hero-dot {
+  background: rgba(204, 191, 176, 0.28);
+}
+
+[data-theme="dark"] .service-icon {
+  background: #2A241E;
+  color: var(--gold);
+}
+
+[data-theme="dark"] .cassette-stage {
+  background: #0F0D0B;
+  border-color: rgba(196, 162, 112, 0.26);
+}
+
+[data-theme="dark"] .film-review-card {
+  background: #241F1B;
+  border-color: rgba(196, 162, 112, 0.24);
+}
+
+[data-theme="dark"] .review-avatar {
+  background: #32221A;
+  color: #F5EFE7;
+}
+
+[data-theme="dark"] .review-verified {
+  color: var(--gold);
+}
+
+[data-theme="dark"] .field input,
+[data-theme="dark"] .field select,
+[data-theme="dark"] .field textarea {
+  background: #14110E;
+  color: #F5EFE7;
+  border-color: rgba(204, 191, 176, 0.26);
+}
+
+[data-theme="dark"] .nav-drawer {
+  background: #191512;
+  border-left-color: rgba(204, 191, 176, 0.2);
+}
+
+[data-theme="dark"] .icon-btn {
+  background: #241F1B;
+  color: #F2EAE1;
+  border-color: rgba(204, 191, 176, 0.26);
+}
+
+[data-theme="dark"] .icon-btn:hover {
+  background: #32221A;
+  border-color: var(--gold);
+}
+
+[data-theme="dark"] .map-frame-wrap iframe {
+  filter: invert(0.92) hue-rotate(180deg) sepia(0.18) saturate(0.75) brightness(0.9);
+}
+
+[data-theme="dark"] .map-frame-wrap:hover iframe {
+  filter: none;
+}
+
+[data-theme="dark"] .wa-float {
+  border-color: rgba(242, 234, 225, 0.72);
+  color: #F2EAE1;
+}
+
+/* CSS-driven Sun / Moon icon toggle (instant, zero JS race) */
+#theme-icon-moon {
+  display: block;
+}
+#theme-icon-sun {
+  display: none;
+}
+[data-theme="dark"] #theme-icon-moon {
+  display: none;
+}
+[data-theme="dark"] #theme-icon-sun {
+  display: block;
+}
+
+/* Ensure crisp warm-cream ink (#F2EAE1) on ALL dark/green/media surfaces in Night Mode */
+[data-theme="dark"] .nav-cta,
+[data-theme="dark"] .nav-cta svg,
+[data-theme="dark"] .btn-green,
+[data-theme="dark"] .btn-whatsapp,
+[data-theme="dark"] .btn-whatsapp svg {
+  color: #F2EAE1;
+}
+
+[data-theme="dark"] .section--cinema .section-title,
+[data-theme="dark"] .section--cinema .section-title em,
+[data-theme="dark"] .hero-card-caption,
+[data-theme="dark"] .hero-card-caption strong,
+[data-theme="dark"] .photo-card-meta,
+[data-theme="dark"] .photo-card-title,
+[data-theme="dark"] .photo-card-expand,
+[data-theme="dark"] .reel-badge,
+[data-theme="dark"] .reel-mini-btn,
+[data-theme="dark"] .reel-bottom,
+[data-theme="dark"] .reel-bottom h3,
+[data-theme="dark"] .site-footer,
+[data-theme="dark"] .site-footer .brand-name,
+[data-theme="dark"] .footer-col h3,
+[data-theme="dark"] .lightbox-info,
+[data-theme="dark"] .lightbox-info h2,
+[data-theme="dark"] .lightbox-nav,
+[data-theme="dark"] .lightbox-close {
+  color: #F2EAE1;
+}
+
+[data-theme="dark"] .hero-card-caption .cat,
+[data-theme="dark"] .photo-card-cat,
+[data-theme="dark"] .reel-bottom p,
+[data-theme="dark"] .footer-col p,
+[data-theme="dark"] .footer-links,
+[data-theme="dark"] .lightbox-info p,
+[data-theme="dark"] .section--cinema .section-lead {
+  color: #D2C5B6;
+}
+
+[data-theme="dark"] .footer-links a:hover {
+  color: #F2EAE1;
+}
+
+[data-theme="dark"] .btn-light {
+  background: #F2EAE1;
+  color: #14100C;
+  border-color: #F2EAE1;
+}
+
+[data-theme="dark"] .btn-light:hover {
+  background: #D9CBB9;
+  border-color: #D9CBB9;
+}
+
+/* Generous anchor landing offset for Book Shoot / Reserve Date */
+#book {
+  scroll-margin-top: calc(var(--nav-height) + 20px);
+}
+
+@media (max-width: 1080px) {
+  .hero-location {
+    justify-content: center;
+    text-align: center;
+    flex-wrap: wrap;
+    max-width: 30ch;
+  }
+  .hero-location svg {
+    flex-shrink: 0;
+  }
+}
+

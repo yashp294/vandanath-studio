@@ -1,19 +1,48 @@
 /**
  * Vandanath Studio — Quiet-Luxury 3D WebGL Aperture & Atmosphere Stage
- * Self-hosted Three.js r170 tuned to the Ivory Cream, Stone Beige, Charcoal,
- * Dark Umber, Leather Brown, and restrained Antique Gold palette.
+ * Supports both Day Edition (Ivory Cream) and Night Edition (Warm Espresso-Charcoal)
+ * using self-hosted Three.js r170.
  */
 
-const PALETTE = {
-  ambient: 0xe6dacb,
-  keyLight: 0xfff8ef,
-  rimLight: 0x7c7267,
-  cursorLight: 0xa8895c,
-  ringDark: 0x241f1b,
-  ringGold: 0xa8895c,
-  ringStone: 0x7c7267,
-  bladeColor: 0xccbfb0,
-  bokehColors: [0xccbfb0, 0xb8a895, 0xa8895c, 0x7c7267],
+const THEME_PRESETS = {
+  light: {
+    ambient: 0xe6dacb,
+    ambientIntensity: 1.55,
+    keyLight: 0xfff8ef,
+    keyIntensity: 26,
+    rimLight: 0x7c7267,
+    cursorLight: 0xa8895c,
+    ringDark: 0x241f1b,
+    ringDarkOpacity: 0.12,
+    ringGold: 0xa8895c,
+    ringGoldOpacity: 0.34,
+    ringStone: 0x7c7267,
+    ringStoneOpacity: 0.14,
+    bladeColor: 0xccbfb0,
+    bladeOpacity: 0.14,
+    bokehColors: [0xccbfb0, 0xb8a895, 0xa8895c, 0x7c7267],
+    bokehOpacityScale: 1,
+    useAdditive: false,
+  },
+  dark: {
+    ambient: 0x2a221c,
+    ambientIntensity: 1.4,
+    keyLight: 0xe8cfa2,
+    keyIntensity: 38,
+    rimLight: 0xa8895c,
+    cursorLight: 0xc8a46c,
+    ringDark: 0x6b5d50,
+    ringDarkOpacity: 0.28,
+    ringGold: 0xc4a270,
+    ringGoldOpacity: 0.56,
+    ringStone: 0x9b8e7f,
+    ringStoneOpacity: 0.24,
+    bladeColor: 0x2a231d,
+    bladeOpacity: 0.34,
+    bokehColors: [0xd9bc8a, 0xa8895c, 0x8f7c68, 0xf2eae1],
+    bokehOpacityScale: 1.15,
+    useAdditive: true,
+  },
 };
 
 function createSoftBokehTexture() {
@@ -23,8 +52,8 @@ function createSoftBokehTexture() {
   canvas.height = size;
   const ctx = canvas.getContext('2d');
   const grad = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
-  grad.addColorStop(0, 'rgba(204, 191, 176, 0.72)');
-  grad.addColorStop(0.35, 'rgba(168, 137, 92, 0.25)');
+  grad.addColorStop(0, 'rgba(242, 234, 225, 0.78)');
+  grad.addColorStop(0.35, 'rgba(168, 137, 92, 0.28)');
   grad.addColorStop(0.7, 'rgba(124, 114, 103, 0.08)');
   grad.addColorStop(1, 'rgba(124, 114, 103, 0)');
   ctx.fillStyle = grad;
@@ -33,8 +62,9 @@ function createSoftBokehTexture() {
 }
 
 export class StudioScene3D {
-  constructor(canvas) {
+  constructor(canvas, initialTheme = 'light') {
     this.canvas = canvas;
+    this.theme = THEME_PRESETS[initialTheme] ? initialTheme : 'light';
     this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.pointer = { x: 0, y: 0, tx: 0, ty: 0 };
     this.scrollProgress = 0;
@@ -73,57 +103,58 @@ export class StudioScene3D {
     const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 60);
     camera.position.set(0, 0, 10.6);
 
-    const ambient = new THREE.AmbientLight(PALETTE.ambient, 1.55);
+    const p = THEME_PRESETS[this.theme];
+
+    const ambient = new THREE.AmbientLight(p.ambient, p.ambientIntensity);
     scene.add(ambient);
 
-    const keyLight = new THREE.PointLight(PALETTE.keyLight, 26, 36, 1.4);
+    const keyLight = new THREE.PointLight(p.keyLight, p.keyIntensity, 36, 1.4);
     keyLight.position.set(4.8, 4.2, 7.6);
     scene.add(keyLight);
 
-    const rimLight = new THREE.PointLight(PALETTE.rimLight, 16, 28, 1.5);
+    const rimLight = new THREE.PointLight(p.rimLight, 18, 28, 1.5);
     rimLight.position.set(-5.6, -3.0, 4.2);
     scene.add(rimLight);
 
-    const cursorLight = new THREE.PointLight(PALETTE.cursorLight, 12, 20, 1.6);
+    const cursorLight = new THREE.PointLight(p.cursorLight, 14, 20, 1.6);
     cursorLight.position.set(0, 0, 6);
     scene.add(cursorLight);
 
-    // Master assembly: Sculpted Editorial Camera Lens & Aperture
     const heroGroup = new THREE.Group();
     const initialX = window.innerWidth > 960 ? 0.55 : 0;
     heroGroup.position.set(initialX, 0.15, -2.0);
     scene.add(heroGroup);
 
     const darkRingMat = new THREE.MeshStandardMaterial({
-      color: PALETTE.ringDark,
+      color: p.ringDark,
       metalness: 0.55,
       roughness: 0.5,
       transparent: true,
-      opacity: 0.12,
+      opacity: p.ringDarkOpacity,
     });
 
     const goldRingMat = new THREE.MeshStandardMaterial({
-      color: PALETTE.ringGold,
+      color: p.ringGold,
       metalness: 0.72,
       roughness: 0.36,
       transparent: true,
-      opacity: 0.34,
+      opacity: p.ringGoldOpacity,
     });
 
     const stoneRingMat = new THREE.MeshStandardMaterial({
-      color: PALETTE.ringStone,
+      color: p.ringStone,
       metalness: 0.35,
       roughness: 0.65,
       transparent: true,
-      opacity: 0.14,
+      opacity: p.ringStoneOpacity,
     });
 
     const bladeMat = new THREE.MeshStandardMaterial({
-      color: PALETTE.bladeColor,
+      color: p.bladeColor,
       metalness: 0.15,
       roughness: 0.78,
       transparent: true,
-      opacity: 0.14,
+      opacity: p.bladeOpacity,
       side: THREE.DoubleSide,
     });
 
@@ -138,7 +169,6 @@ export class StudioScene3D {
 
     heroGroup.add(outerRing, midRing, innerRing, tiltRing, orbitRing);
 
-    // 9-blade delicate matte aperture iris
     const bladeGroup = new THREE.Group();
     const bladeCount = 9;
     const bladeShape = new THREE.Shape();
@@ -157,7 +187,6 @@ export class StudioScene3D {
     }
     heroGroup.add(bladeGroup);
 
-    // Precision lens ticks (antique gold accents only every 3rd major mark)
     const tickGroup = new THREE.Group();
     const tickGeo = new THREE.BoxGeometry(0.022, 0.15, 0.018);
     for (let i = 0; i < 36; i++) {
@@ -172,20 +201,20 @@ export class StudioScene3D {
     }
     heroGroup.add(tickGroup);
 
-    // Soft floating beige & antique-gold bokeh dust
     const glowTexture = new THREE.CanvasTexture(createSoftBokehTexture());
     const bokehGroup = new THREE.Group();
     const bokehSprites = [];
     const bokehCount = window.innerWidth < 640 ? 18 : 30;
 
     for (let i = 0; i < bokehCount; i++) {
-      const color = PALETTE.bokehColors[i % PALETTE.bokehColors.length];
+      const color = p.bokehColors[i % p.bokehColors.length];
+      const baseOpacity = 0.16 + Math.random() * 0.22;
       const mat = new THREE.SpriteMaterial({
         map: glowTexture,
         color,
         transparent: true,
-        opacity: 0.18 + Math.random() * 0.24,
-        blending: THREE.NormalBlending,
+        opacity: baseOpacity,
+        blending: p.useAdditive ? THREE.AdditiveBlending : THREE.NormalBlending,
         depthWrite: false,
       });
       const sprite = new THREE.Sprite(mat);
@@ -203,6 +232,7 @@ export class StudioScene3D {
         phase: Math.random() * Math.PI * 2,
         drift: 0.3 + Math.random() * 0.5,
         depthFactor: 0.35 + Math.random() * 0.85,
+        baseOpacity,
       };
       bokehGroup.add(sprite);
       bokehSprites.push(sprite);
@@ -210,9 +240,10 @@ export class StudioScene3D {
     scene.add(bokehGroup);
 
     this.refs = {
-      renderer, scene, camera, cursorLight,
+      renderer, scene, camera, ambient, keyLight, rimLight, cursorLight,
       heroGroup, outerRing, midRing, innerRing, tiltRing, orbitRing,
-      bladeGroup, tickGroup, bokehSprites,
+      bladeGroup, tickGroup, darkRingMat, goldRingMat, stoneRingMat, bladeMat,
+      bokehSprites,
     };
 
     this._onResize = () => {
@@ -245,7 +276,45 @@ export class StudioScene3D {
     window.addEventListener('scroll', this._onScroll, { passive: true });
     window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', this._onMotionChange);
 
+    this.setTheme(this.theme);
     this._syncLoop();
+  }
+
+  setTheme(nextTheme) {
+    if (!THEME_PRESETS[nextTheme]) return;
+    this.theme = nextTheme;
+    if (!this.refs) return;
+    const THREE = this.THREE;
+    const p = THEME_PRESETS[nextTheme];
+    const {
+      ambient, keyLight, rimLight, cursorLight,
+      darkRingMat, goldRingMat, stoneRingMat, bladeMat, bokehSprites,
+    } = this.refs;
+
+    ambient.color.setHex(p.ambient);
+    ambient.intensity = p.ambientIntensity;
+    keyLight.color.setHex(p.keyLight);
+    keyLight.intensity = p.keyIntensity;
+    rimLight.color.setHex(p.rimLight);
+    cursorLight.color.setHex(p.cursorLight);
+
+    darkRingMat.color.setHex(p.ringDark);
+    darkRingMat.opacity = p.ringDarkOpacity;
+    goldRingMat.color.setHex(p.ringGold);
+    goldRingMat.opacity = p.ringGoldOpacity;
+    stoneRingMat.color.setHex(p.ringStone);
+    stoneRingMat.opacity = p.ringStoneOpacity;
+    bladeMat.color.setHex(p.bladeColor);
+    bladeMat.opacity = p.bladeOpacity;
+
+    bokehSprites.forEach((sprite, i) => {
+      sprite.material.color.setHex(p.bokehColors[i % p.bokehColors.length]);
+      sprite.material.opacity = Math.min(sprite.userData.baseOpacity * p.bokehOpacityScale, 0.42);
+      sprite.material.blending = p.useAdditive ? THREE.AdditiveBlending : THREE.NormalBlending;
+      sprite.material.needsUpdate = true;
+    });
+
+    this._renderOnce();
   }
 
   _syncLoop() {
