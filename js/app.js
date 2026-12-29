@@ -1,7 +1,7 @@
 /**
  * Vandanath Studio — Interactive 3D Portfolio Controller
  * Always-on 3D aperture atmosphere, always-on Web Audio SFX (unlocks on first gesture),
- * continuously looping vertical MP4 reels, filterable gallery, Google reviews,
+ * continuously looping vertical MP4 reels, filterable gallery, verified Google reviews,
  * native accessible <dialog> modals, and live WhatsApp booking engine.
  */
 
@@ -46,15 +46,15 @@ const PORTFOLIO = [
   { id: '0023', cat: 'family', label: 'Kids & Family', title: 'Quiet Horizon', desc: 'Poetic back-facing outdoor portrait capturing quiet curiosity beside the riverbank.', service: 'Kids / Family Portrait' },
   { id: '0006', cat: 'prewedding', label: 'Pre-Wedding', title: 'Garden Promise', desc: 'Natural candid couple portrait dressed in festive silk surrounded by serene greenery.', service: 'Pre-Wedding Shoot' },
   { id: '0007', cat: 'family', label: 'Kids & Family', title: 'Festive Sisters Trio', desc: 'Warm celebration portrait full of color, sparkle, and joyful family laughter.', service: 'Kids / Family Portrait' },
-  { id: '0005', cat: 'prewedding', label: 'Behind The Lens', title: 'On The Gimbal', desc: 'Live cinema capture—stabilized gimbal filmmaking powering our smooth reels and event films.', service: 'Reels & Videography' },
+  { id: '0005', cat: 'prewedding', label: 'Cinematography', title: 'On The Gimbal', desc: 'Stabilized gimbal filmmaking powering our smooth reels and wedding highlight films.', service: 'Reels & Videography' },
 ];
 
 const REELS = [
-  { file: 'Video-22773.mp4', poster: 'assets/thumbs/vs-0018.jpg', tag: 'Reel 01', title: 'Signature Studio Story', desc: 'Vertical cinema highlight filmed & color-graded by Vandanath Studio.' },
-  { file: 'Video-36874.mp4', poster: 'assets/thumbs/vs-0016.jpg', tag: 'Reel 02', title: 'Tender Moments in Motion', desc: 'Smooth gimbal framing capturing authentic smiles and studio warmth.' },
-  { file: 'Video-60422.mp4', poster: 'assets/thumbs/vs-0031.jpg', tag: 'Reel 03', title: 'Cinematic Portrait Reel', desc: 'Crafted transitions and warm lighting designed for Instagram Reels.' },
-  { file: 'Video-64677.mp4', poster: 'assets/thumbs/vs-0008.jpg', tag: 'Reel 04', title: 'Editorial Light Showcase', desc: 'Rich storytelling pacing showcasing Vandanath Studio aesthetics.' },
-  { file: 'Video-69026.mp4', poster: 'assets/thumbs/vs-0011.jpg', tag: 'Reel 05', title: 'Heritage & Joy Film', desc: 'Emotion-first cinematography preserving family memories forever.' },
+  { file: 'Video-22773.mp4', poster: 'assets/thumbs/vs-0018.jpg', tag: 'Reel 01', title: 'Studio Story', desc: 'Vertical cinema highlight filmed & color-graded by Vandanath Studio.' },
+  { file: 'Video-36874.mp4', poster: 'assets/thumbs/vs-0016.jpg', tag: 'Reel 02', title: 'Tender Motion', desc: 'Smooth gimbal framing capturing authentic smiles and studio warmth.' },
+  { file: 'Video-60422.mp4', poster: 'assets/thumbs/vs-0031.jpg', tag: 'Reel 03', title: 'Portrait Cinema', desc: 'Crafted transitions and warm lighting designed for Instagram Reels.' },
+  { file: 'Video-64677.mp4', poster: 'assets/thumbs/vs-0008.jpg', tag: 'Reel 04', title: 'Editorial Light', desc: 'Rich storytelling pacing showcasing Vandanath Studio aesthetics.' },
+  { file: 'Video-69026.mp4', poster: 'assets/thumbs/vs-0011.jpg', tag: 'Reel 05', title: 'Heritage Film', desc: 'Emotion-first cinematography preserving family memories forever.' },
 ];
 
 const REVIEWS = [
@@ -63,7 +63,6 @@ const REVIEWS = [
     meta: 'Local Guide · 21 reviews · 2 months ago',
     tag: 'Traditional Baby Shoot',
     initials: 'BC',
-    shot: 'assets/reviews/capture1.png',
     quote: 'We had an absolutely wonderful experience with Vandanath Studio for our 4-month-old daughter’s traditional photoshoot. Special thanks to Shubham and Shashank, who never rushed and waited patiently until she was calm. The traditional Maharashtrian styling, rich setting, and expressions captured are stunning.',
   },
   {
@@ -71,7 +70,6 @@ const REVIEWS = [
     meta: '10 reviews · 4 months ago',
     tag: 'Newborn Shoot',
     initials: 'OA',
-    shot: 'assets/reviews/capture4.png',
     quote: 'We did our newborn photoshoot with VANDANATH STUDIO and it was the best decision. Shubham is so patient, professional, and makes babies feel comfortable. He guided us with poses and lighting, and captured the tiniest details so beautifully—we are crying happy tears looking at them.',
   },
   {
@@ -79,7 +77,6 @@ const REVIEWS = [
     meta: '4 reviews · 4 months ago',
     tag: 'Newborn Shoot',
     initials: 'SA',
-    shot: 'assets/reviews/capture.png',
     quote: 'Amazing experience with our newborn photoshoot. The photographer was extremely patient, professional, and handled our baby with great care. Every photo turned out beautifully with outstanding attention to detail. We will treasure these memories forever and highly recommend them.',
   },
   {
@@ -87,7 +84,6 @@ const REVIEWS = [
     meta: '5 reviews · 2 months ago · Reasonable price',
     tag: 'Newborn & Kids',
     initials: 'GC',
-    shot: 'assets/reviews/capture2.png',
     quote: 'Don’t let the home-studio setup fool you—this place is top-notch! The space is cozy and well-equipped, and the staff is gentle and highly skilled. They knew exactly how to keep my little ones smiling and delivered stunning photos without any stress.',
   },
   {
@@ -95,7 +91,6 @@ const REVIEWS = [
     meta: '7 reviews · 3 months ago',
     tag: 'Maternity Shoot',
     initials: 'TS',
-    shot: 'assets/reviews/capture3.png',
     quote: 'Capturing moments before our world changes forever. So grateful for these beautiful maternity shoot frames. Special thanks to the team for making this shoot so magical!',
   },
   {
@@ -103,7 +98,6 @@ const REVIEWS = [
     meta: '1 review · 4 months ago',
     tag: 'Kids & Video',
     initials: 'PA',
-    shot: 'assets/reviews/capture5.png',
     quote: 'Booked a photoshoot session for my daughter on Ekadashi to shoot photos and a short video—the result is just mind blowing.',
   },
   {
@@ -111,7 +105,6 @@ const REVIEWS = [
     meta: '5 reviews · Edited 3 months ago',
     tag: 'Studio Session',
     initials: 'AS',
-    shot: 'assets/reviews/capture6.png',
     quote: 'Had a great experience with Vandanath Studio and the staff are so gentle and skilled.',
   },
 ];
@@ -453,7 +446,7 @@ document.getElementById('lightbox-enquire').addEventListener('click', () => {
 });
 
 /* ==========================================================================
-   Continuously Playing Vertical Cinema Reels Deck
+   Continuously Playing Vertical Cinema Reels Deck + Arrow Scroll Controls
    ========================================================================== */
 const reelsTrack = document.getElementById('reels-track');
 const reelLightbox = document.getElementById('reel-lightbox');
@@ -465,9 +458,8 @@ const reelVideos = [];
 
 const reelObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
-    const v = entry.target;
     if (entry.isIntersecting) {
-      v.play().catch(() => {});
+      entry.target.play().catch(() => {});
     }
   });
 }, { threshold: 0.1 });
@@ -505,7 +497,6 @@ REELS.forEach((reel) => {
   const progressBar = card.querySelector('.reel-progress > span');
   reelVideos.push(video);
 
-  // Start continuously playing immediately (muted autoplay is supported across all browsers)
   video.muted = true;
   video.loop = true;
   video.play().catch(() => {});
@@ -517,11 +508,9 @@ REELS.forEach((reel) => {
     }
   });
 
-  // Tapping video toggles sound cleanly while keeping continuous playback
   const toggleMute = () => {
     const nextMuted = !video.muted;
     if (!nextMuted) {
-      // Mute other reels so only one reel audio track plays at once
       reelVideos.forEach((other) => {
         if (other !== video) {
           other.muted = true;
@@ -564,6 +553,15 @@ REELS.forEach((reel) => {
   reelsTrack.appendChild(card);
 });
 
+document.getElementById('reels-prev').addEventListener('click', () => {
+  reelsTrack.scrollBy({ left: -300, behavior: 'smooth' });
+  studioAudio.playTick();
+});
+document.getElementById('reels-next').addEventListener('click', () => {
+  reelsTrack.scrollBy({ left: 300, behavior: 'smooth' });
+  studioAudio.playTick();
+});
+
 reelLightbox.addEventListener('close', () => {
   reelModalVideo.pause();
   reelModalVideo.removeAttribute('src');
@@ -576,21 +574,9 @@ document.getElementById('reel-modal-enquire').addEventListener('click', () => {
 });
 
 /* ==========================================================================
-   Google Reviews + Screenshot Proof Viewer
+   Verified Google Reviews (Clean Stories Only)
    ========================================================================== */
 const reviewsGrid = document.getElementById('reviews-grid');
-const reviewShotsGrid = document.getElementById('review-shots-grid');
-const proofDialog = document.getElementById('proof-dialog');
-const proofImg = document.getElementById('proof-img');
-const proofTitle = document.getElementById('proof-title');
-
-function openProof(rev) {
-  proofImg.src = rev.shot;
-  proofImg.alt = `Original Google review screenshot from ${rev.name}`;
-  proofTitle.textContent = `${rev.name} — Google Review`;
-  studioAudio.playTick();
-  proofDialog.showModal();
-}
 
 REVIEWS.forEach((rev) => {
   const card = document.createElement('article');
@@ -608,42 +594,11 @@ REVIEWS.forEach((rev) => {
     <p class="review-quote">&ldquo;${rev.quote}&rdquo;</p>
     <div class="review-foot">
       <span>${rev.tag}</span>
-      <button type="button" class="review-proof-btn">
-        View Screenshot
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px;" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-      </button>
+      <span class="review-verified">Verified Google Review</span>
     </div>
   `;
-  card.querySelector('.review-proof-btn').addEventListener('click', () => openProof(rev));
   bind3DTilt(card, 5);
   reviewsGrid.appendChild(card);
-
-  const shotCard = document.createElement('button');
-  shotCard.type = 'button';
-  shotCard.className = 'review-shot-card';
-  shotCard.setAttribute('aria-label', `Enlarge Google review screenshot from ${rev.name}`);
-  shotCard.innerHTML = `<img src="${rev.shot}" alt="Google review by ${rev.name}" loading="lazy">`;
-  shotCard.addEventListener('click', () => openProof(rev));
-  reviewShotsGrid.appendChild(shotCard);
-});
-
-document.getElementById('proof-close').addEventListener('click', () => proofDialog.close());
-
-const revCardsBtn = document.getElementById('rev-view-cards');
-const revShotsBtn = document.getElementById('rev-view-shots');
-revCardsBtn.addEventListener('click', () => {
-  revCardsBtn.setAttribute('aria-pressed', 'true');
-  revShotsBtn.setAttribute('aria-pressed', 'false');
-  reviewsGrid.hidden = false;
-  reviewShotsGrid.hidden = true;
-  studioAudio.playChime(523.25);
-});
-revShotsBtn.addEventListener('click', () => {
-  revShotsBtn.setAttribute('aria-pressed', 'true');
-  revCardsBtn.setAttribute('aria-pressed', 'false');
-  reviewsGrid.hidden = true;
-  reviewShotsGrid.hidden = false;
-  studioAudio.playChime(659.25);
 });
 
 /* ==========================================================================
@@ -815,21 +770,8 @@ waForm.addEventListener('submit', (e) => {
   studioAudio.playSuccess();
   triggerShutterFlash();
   formStatus.style.color = 'var(--valid)';
-  formStatus.textContent = 'Opening WhatsApp with your shoot enquiry… If it did not open, click Copy Message or call +91 90961 22494.';
+  formStatus.textContent = 'Opening WhatsApp with your shoot enquiry… If it did not open automatically, please call +91 90961 22494.';
   window.open(url, '_blank', 'noopener,noreferrer');
-});
-
-document.getElementById('copy-wa-btn').addEventListener('click', async () => {
-  const msg = buildWhatsAppMessage();
-  try {
-    await navigator.clipboard.writeText(msg);
-    formStatus.style.color = 'var(--valid)';
-    formStatus.textContent = 'Enquiry message copied! Paste it directly in WhatsApp (+91 90961 22494).';
-    studioAudio.playChime(783.99);
-  } catch (_) {
-    formStatus.style.color = 'var(--leather)';
-    formStatus.textContent = 'Please select and copy the message preview above.';
-  }
 });
 
 /* Scroll reveal fallback */

@@ -354,22 +354,28 @@ main, header, footer {
 }
 
 .brand-mark {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   overflow: hidden;
   border: 1px solid var(--border-strong);
-  background: #ffffff;
+  background: var(--ivory);
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  box-shadow: 0 4px 14px rgba(71, 61, 53, 0.14);
+  box-shadow: 0 4px 12px rgba(71, 61, 53, 0.12);
+}
+
+.brand-mark--footer {
+  border-color: rgba(204, 191, 176, 0.35);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.32);
 }
 
 .brand-mark img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
 }
 
 .brand-text {
@@ -474,29 +480,41 @@ main, header, footer {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.62rem 1.2rem;
+  padding: 0.62rem 1.25rem;
   border-radius: 999px;
-  background: var(--leather);
-  color: var(--ivory);
-  font-size: 0.82rem;
+  background: #15803D;
+  color: #FFFFFF;
+  font-size: 0.83rem;
   font-weight: 600;
-  letter-spacing: 0.03em;
-  border: 1px solid var(--leather);
+  letter-spacing: 0.025em;
+  border: 1px solid #15803D;
   white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(21, 128, 61, 0.24);
   transition: transform 0.25s var(--ease-spring), background-color 0.25s, box-shadow 0.25s;
 }
 
 .nav-cta:hover {
-  background: var(--black);
-  border-color: var(--black);
+  background: #116632;
+  border-color: #116632;
   transform: translateY(-1px);
-  box-shadow: 0 10px 24px rgba(50, 34, 26, 0.22);
+  box-shadow: 0 12px 26px rgba(17, 102, 50, 0.32);
 }
 
 .nav-cta svg {
   width: 15px;
   height: 15px;
-  color: var(--ivory);
+  color: #FFFFFF;
+}
+
+.btn-green {
+  background: #15803D;
+  color: #FFFFFF;
+  border-color: #15803D;
+}
+
+.btn-green:hover {
+  background: #116632;
+  border-color: #116632;
 }
 
 .mobile-menu-btn {
@@ -1190,17 +1208,46 @@ main, header, footer {
    Cinema Reels Band — Dramatic Soft Black & Charcoal (~30% dark balance)
    Continuously Playing Vertical MP4 Videos
    ========================================================================== */
+.reels-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-block-end: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.reels-nav-btns {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.icon-btn--dark {
+  background: var(--charcoal);
+  border-color: rgba(204, 191, 176, 0.3);
+  color: var(--ivory);
+}
+
+.icon-btn--dark:hover {
+  background: var(--leather);
+  border-color: var(--gold);
+}
+
 .reels-track {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: minmax(245px, 280px);
+  grid-auto-columns: minmax(248px, 280px);
   gap: 1.4rem;
   overflow-x: auto;
-  padding: 0.75rem 0.25rem 2rem;
+  padding: 0.5rem 0.25rem 1.25rem;
   scroll-snap-type: x mandatory;
-  scrollbar-width: thin;
-  scrollbar-color: var(--gold) var(--charcoal);
+  scrollbar-width: none;
   perspective: 1200px;
+}
+
+.reels-track::-webkit-scrollbar {
+  display: none;
 }
 
 .reel-card {
@@ -1308,11 +1355,14 @@ main, header, footer {
 }
 
 .reel-bottom h3 {
-  margin: 0 0 0.2rem;
+  margin: 0 0 0.22rem;
   font-family: var(--font-display);
-  font-size: 1.38rem;
+  font-size: 1.32rem;
   font-weight: 500;
-  line-height: 1.1;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .reel-bottom p {
@@ -1475,135 +1525,98 @@ main, header, footer {
   color: var(--stone);
 }
 
-.review-proof-btn {
-  background: none;
-  border: none;
-  padding: 0;
+.review-verified {
   color: var(--gold);
-  font-size: 0.76rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.28rem;
-}
-
-.review-proof-btn:hover {
-  color: var(--ivory);
-  text-decoration: underline;
-}
-
-.review-shots-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.25rem;
-}
-
-.review-shot-card {
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  border: 1px solid var(--border-strong);
-  background: #ffffff;
-  padding: 0.5rem;
-  box-shadow: var(--shadow-umber);
-  transition: transform 0.25s var(--ease-out), border-color 0.3s;
-}
-
-.review-shot-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--leather);
-}
-
-.review-shot-card img {
-  width: 100%;
-  height: auto;
-  border-radius: 10px;
+  letter-spacing: 0.06em;
 }
 
 /* ==========================================================================
-   About Studio & Team Story (Stone Beige Band)
+   About / Behind The Lens — Clean Photo-Free Editorial Layout
    ========================================================================== */
-.story-grid {
+.story-layout {
   display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
   gap: clamp(2.5rem, 5vw, 4.5rem);
-  align-items: center;
+  align-items: start;
 }
 
-.story-visual {
-  position: relative;
-  perspective: 1200px;
+.story-narrative {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
 }
 
-.story-frame {
+.story-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  padding-top: 0.75rem;
+}
+
+.story-facts-panel {
+  padding: clamp(1.75rem, 3.2vw, 2.4rem);
   border-radius: var(--radius-lg);
-  overflow: hidden;
-  border: 1px solid var(--border-strong);
-  box-shadow: var(--shadow-umber-lg);
-  aspect-ratio: 4 / 5;
-  background: var(--charcoal);
-  transform-style: preserve-3d;
-}
-
-.story-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 20%;
-}
-
-.story-floating-note {
-  position: absolute;
-  bottom: -1.35rem;
-  right: -0.9rem;
-  max-width: 255px;
-  padding: 1.15rem 1.35rem;
-  border-radius: var(--radius-md);
   background: var(--charcoal);
   color: var(--ivory);
-  border: 1px solid var(--leather);
+  border: 1px solid var(--umber);
   box-shadow: var(--shadow-umber-lg);
 }
 
-.story-floating-note strong {
-  display: block;
+.story-fact-lead {
+  padding-bottom: 1.4rem;
+  border-bottom: 1px solid var(--border-dark);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.story-fact-lead strong {
   font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: 2rem;
+  font-weight: 500;
   color: var(--ivory);
-  line-height: 1.1;
-  margin-bottom: 0.25rem;
+  line-height: 1.08;
 }
 
-.story-floating-note span {
-  font-size: 0.78rem;
+.story-fact-lead p {
+  margin: 0;
+  font-size: 0.9rem;
   color: var(--stone);
+  line-height: 1.65;
 }
 
 .story-details {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem;
-  margin-block: 1.75rem 2rem;
+  margin-top: 1.4rem;
 }
 
 .detail-block {
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
-  padding-top: 0.9rem;
-  border-top: 1px solid var(--border-strong);
+  gap: 0.28rem;
 }
 
 .detail-block strong {
-  font-size: 0.73rem;
+  font-size: 0.7rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--leather);
+  color: var(--gold);
 }
 
 .detail-block span,
 .detail-block a {
-  font-size: 0.92rem;
-  color: var(--umber);
+  font-size: 0.88rem;
+  color: #E7DDD2;
+  line-height: 1.5;
+}
+
+.detail-block a:hover {
+  color: var(--ivory);
+  text-decoration: underline;
 }
 
 /* ==========================================================================
@@ -1889,13 +1902,13 @@ main, header, footer {
 
 .form-actions {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.85rem;
+  flex-direction: column;
+  gap: 0.75rem;
   margin-top: 1.35rem;
 }
 
 .form-actions .btn-whatsapp {
-  flex: 1 1 240px;
+  width: 100%;
 }
 
 .form-status {
@@ -2179,7 +2192,7 @@ dialog::backdrop {
     display: inline-flex;
   }
   .hero-grid,
-  .story-grid,
+  .story-layout,
   .booking-grid,
   .location-card {
     grid-template-columns: 1fr;
@@ -2197,10 +2210,6 @@ dialog::backdrop {
   }
   .hero-stage {
     max-width: 400px;
-  }
-  .story-floating-note {
-    right: 1rem;
-    bottom: 1rem;
   }
   .map-frame-wrap {
     min-height: 300px;
