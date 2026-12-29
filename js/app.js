@@ -1,8 +1,8 @@
 /**
  * Vandanath Studio — Interactive 3D Portfolio Controller
- * Connects Three.js light stage, synthesized Web Audio cues, 3D tilt cards,
- * hero carousel, filterable gallery, MP4 reel theater, Google reviews,
- * native accessible <dialog> lightboxes, and WhatsApp booking engine.
+ * Always-on 3D aperture atmosphere, always-on Web Audio SFX (unlocks on first gesture),
+ * continuously looping vertical MP4 reels, filterable gallery, Google reviews,
+ * native accessible <dialog> modals, and live WhatsApp booking engine.
  */
 
 import { studioAudio } from './audio.js';
@@ -11,7 +11,7 @@ import { StudioScene3D } from './scene3d.js';
 const WHATSAPP_NUMBER = '919096122494';
 
 /* ==========================================================================
-   Real Curated Portfolio Data (100% Verified Against Contact Sheets)
+   Real Curated Portfolio Data
    ========================================================================== */
 const PORTFOLIO = [
   { id: '0008', cat: 'prewedding', label: 'Pre-Wedding', title: 'Palatial Archway Romance', desc: 'Intimate royal pre-wedding embrace framed beneath carved sandstone arches in golden afternoon light.', service: 'Pre-Wedding Shoot' },
@@ -53,7 +53,7 @@ const REELS = [
   { file: 'Video-22773.mp4', poster: 'assets/thumbs/vs-0018.jpg', tag: 'Reel 01', title: 'Signature Studio Story', desc: 'Vertical cinema highlight filmed & color-graded by Vandanath Studio.' },
   { file: 'Video-36874.mp4', poster: 'assets/thumbs/vs-0016.jpg', tag: 'Reel 02', title: 'Tender Moments in Motion', desc: 'Smooth gimbal framing capturing authentic smiles and studio warmth.' },
   { file: 'Video-60422.mp4', poster: 'assets/thumbs/vs-0031.jpg', tag: 'Reel 03', title: 'Cinematic Portrait Reel', desc: 'Crafted transitions and warm lighting designed for Instagram Reels.' },
-  { file: 'Video-64677.mp4', poster: 'assets/thumbs/vs-0008.jpg', tag: 'Reel 04', title: 'Golden Light Showcase', desc: 'Rich storytelling pacing showcasing Vandanath Studio aesthetics.' },
+  { file: 'Video-64677.mp4', poster: 'assets/thumbs/vs-0008.jpg', tag: 'Reel 04', title: 'Editorial Light Showcase', desc: 'Rich storytelling pacing showcasing Vandanath Studio aesthetics.' },
   { file: 'Video-69026.mp4', poster: 'assets/thumbs/vs-0011.jpg', tag: 'Reel 05', title: 'Heritage & Joy Film', desc: 'Emotion-first cinematography preserving family memories forever.' },
 ];
 
@@ -120,13 +120,12 @@ const GOOGLE_G_SVG = `<svg class="review-g" viewBox="0 0 24 24" aria-hidden="tru
 const STAR_SVG = `<svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
 
 /* ==========================================================================
-   State
+   State & Always-On 3D Stage
    ========================================================================== */
 const state = {
   filter: 'all',
   showAllPhotos: false,
   heroIndex: 0,
-  motionPaused: false,
   lightboxIndex: 0,
   filteredList: [...PORTFOLIO],
   selectedReference: '',
@@ -134,11 +133,7 @@ const state = {
 
 const INITIAL_GALLERY_CAP = 12;
 
-/* ==========================================================================
-   3D Light Stage & Mood Controller
-   ========================================================================== */
-const canvas = document.getElementById('studio-canvas');
-const scene3d = new StudioScene3D(canvas);
+new StudioScene3D(document.getElementById('studio-canvas'));
 
 function triggerShutterFlash() {
   const el = document.getElementById('shutter-flash');
@@ -148,36 +143,7 @@ function triggerShutterFlash() {
   el.classList.add('is-flashing');
 }
 
-function setMood(mood) {
-  document.documentElement.setAttribute('data-mood', mood);
-  const metaTheme = document.querySelector('meta[name="theme-color"]');
-  if (metaTheme) {
-    metaTheme.setAttribute('content', mood === 'daylight' ? '#f5efe6' : mood === 'candle' ? '#0b0706' : '#0d0a09');
-  }
-  document.querySelectorAll('[data-mood-set]').forEach((btn) => {
-    btn.setAttribute('aria-pressed', String(btn.dataset.moodSet === mood));
-  });
-  scene3d.applyMood(mood);
-  studioAudio.playLightSwitch();
-  try { localStorage.setItem('vs_mood', mood); } catch (_) {}
-}
-
-document.querySelectorAll('[data-mood-set]').forEach((btn) => {
-  btn.addEventListener('click', () => setMood(btn.dataset.moodSet));
-});
-
-try {
-  const savedMood = localStorage.getItem('vs_mood');
-  if (savedMood && ['golden', 'candle', 'daylight'].includes(savedMood)) {
-    document.documentElement.setAttribute('data-mood', savedMood);
-    document.querySelectorAll('[data-mood-set]').forEach((btn) => {
-      btn.setAttribute('aria-pressed', String(btn.dataset.moodSet === savedMood));
-    });
-    scene3d.applyMood(savedMood);
-  }
-} catch (_) {}
-
-/* Ambient cursor spotlight */
+/* Ambient pointer spotlight */
 let spotRaf = null;
 window.addEventListener('pointermove', (e) => {
   if (spotRaf) return;
@@ -188,70 +154,24 @@ window.addEventListener('pointermove', (e) => {
   });
 }, { passive: true });
 
-/* Scroll header shadow */
+/* Scroll header elevation */
 const header = document.getElementById('site-header');
 window.addEventListener('scroll', () => {
   header.classList.toggle('is-scrolled', window.scrollY > 18);
 }, { passive: true });
 
-/* ==========================================================================
-   Sound & Motion Controls
-   ========================================================================== */
-const soundToggle = document.getElementById('sound-toggle');
-const soundIconOff = document.getElementById('sound-icon-off');
-const soundIconOn = document.getElementById('sound-icon-on');
-const soundLabel = document.getElementById('sound-label');
-
-soundToggle.addEventListener('click', () => {
-  const active = studioAudio.toggle();
-  soundToggle.setAttribute('aria-pressed', String(active));
-  soundToggle.setAttribute('aria-label', active ? 'Mute studio sound effects' : 'Enable studio sound effects');
-  soundIconOff.hidden = active;
-  soundIconOn.hidden = !active;
-  soundLabel.textContent = active ? 'Sound On' : 'Sound';
-});
-
-const motionToggle = document.getElementById('motion-toggle');
-const motionIconPause = document.getElementById('motion-icon-pause');
-const motionIconPlay = document.getElementById('motion-icon-play');
-const motionLabel = document.getElementById('motion-label');
-let heroTimer = null;
-
-function syncHeroTimer() {
-  if (heroTimer) {
-    clearInterval(heroTimer);
-    heroTimer = null;
-  }
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!state.motionPaused && !prefersReduced) {
-    heroTimer = setInterval(() => advanceHero(1), 5200);
-  }
-}
-
-motionToggle.addEventListener('click', () => {
-  state.motionPaused = !state.motionPaused;
-  scene3d.setPaused(state.motionPaused);
-  motionToggle.setAttribute('aria-label', state.motionPaused ? 'Play background motion' : 'Pause background motion');
-  motionIconPause.hidden = state.motionPaused;
-  motionIconPlay.hidden = !state.motionPaused;
-  motionLabel.textContent = state.motionPaused ? 'Play' : 'Pause';
-  syncHeroTimer();
-  studioAudio.playTick();
-});
-
-/* Sound triggers on static buttons */
+/* Sound triggers on static CTAs */
 document.querySelectorAll('[data-sound]').forEach((el) => {
   el.addEventListener('click', () => {
-    const kind = el.dataset.sound;
-    if (kind === 'shutter') studioAudio.playShutter();
-    else if (kind === 'chime') studioAudio.playChime(587.33);
+    if (el.dataset.sound === 'shutter') studioAudio.playShutter();
+    else studioAudio.playChime(587.33);
   });
 });
 
 /* ==========================================================================
    3D Tilt Physics Helper
    ========================================================================== */
-function bind3DTilt(el, maxTilt = 9) {
+function bind3DTilt(el, maxTilt = 8) {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   el.addEventListener('pointermove', (e) => {
     if (prefersReduced.matches || e.pointerType === 'touch') return;
@@ -285,7 +205,6 @@ navDrawer.querySelectorAll('a').forEach((a) => {
   a.addEventListener('click', () => navDrawer.close());
 });
 
-/* Light-dismiss fallback for browsers without <dialog closedby="any"> */
 if (!('closedBy' in HTMLDialogElement.prototype)) {
   const outside = (e, dialog) => {
     const r = dialog.getBoundingClientRect();
@@ -299,12 +218,13 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
 }
 
 /* ==========================================================================
-   Hero 3D Orbiting Stage
+   Always-On Hero 3D Orbiting Stage
    ========================================================================== */
 const heroStage = document.getElementById('hero-stage');
 const heroInner = document.getElementById('hero-stage-inner');
 const heroCards = [...document.querySelectorAll('.hero-card')];
 const heroDots = [...document.querySelectorAll('.hero-dot')];
+let heroTimer = null;
 
 function renderHeroSlots() {
   const total = heroCards.length;
@@ -324,16 +244,23 @@ function advanceHero(delta) {
   renderHeroSlots();
 }
 
+function startHeroTimer() {
+  if (heroTimer) clearInterval(heroTimer);
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    heroTimer = setInterval(() => advanceHero(1), 4600);
+  }
+}
+
 document.getElementById('hero-prev').addEventListener('click', () => {
   advanceHero(-1);
   studioAudio.playChime(440);
-  syncHeroTimer();
+  startHeroTimer();
 });
 
 document.getElementById('hero-next').addEventListener('click', () => {
   advanceHero(1);
   studioAudio.playChime(554.37);
-  syncHeroTimer();
+  startHeroTimer();
 });
 
 heroDots.forEach((dot) => {
@@ -341,22 +268,19 @@ heroDots.forEach((dot) => {
     state.heroIndex = Number(dot.dataset.goto);
     renderHeroSlots();
     studioAudio.playChime(523.25);
-    syncHeroTimer();
+    startHeroTimer();
   });
 });
 
-/* Subtle pointer tilt + drag swipe on Hero 3D stage */
 let dragStartX = null;
-heroStage.addEventListener('pointerdown', (e) => {
-  dragStartX = e.clientX;
-});
+heroStage.addEventListener('pointerdown', (e) => { dragStartX = e.clientX; });
 heroStage.addEventListener('pointerup', (e) => {
   if (dragStartX === null) return;
   const dx = e.clientX - dragStartX;
   if (Math.abs(dx) > 45) {
     advanceHero(dx < 0 ? 1 : -1);
     studioAudio.playChime(dx < 0 ? 554.37 : 440);
-    syncHeroTimer();
+    startHeroTimer();
   }
   dragStartX = null;
 });
@@ -371,12 +295,10 @@ heroStage.addEventListener('pointerleave', () => {
   heroInner.style.transform = '';
   dragStartX = null;
 });
-
 heroStage.addEventListener('mouseenter', () => { if (heroTimer) clearInterval(heroTimer); });
-heroStage.addEventListener('mouseleave', () => syncHeroTimer());
-syncHeroTimer();
+heroStage.addEventListener('mouseleave', startHeroTimer);
+startHeroTimer();
 
-/* Clicking front hero card opens it in the lightbox */
 heroCards.forEach((card) => {
   card.addEventListener('click', () => {
     if (card.dataset.slot !== '0') {
@@ -436,7 +358,7 @@ function renderGallery() {
       </div>
     `;
     btn.addEventListener('click', () => openLightbox(idx));
-    bind3DTilt(btn, 8);
+    bind3DTilt(btn, 7);
     galleryGrid.appendChild(btn);
   });
 
@@ -531,7 +453,7 @@ document.getElementById('lightbox-enquire').addEventListener('click', () => {
 });
 
 /* ==========================================================================
-   3D Cinema Reels Deck & Theater Modal
+   Continuously Playing Vertical Cinema Reels Deck
    ========================================================================== */
 const reelsTrack = document.getElementById('reels-track');
 const reelLightbox = document.getElementById('reel-lightbox');
@@ -541,23 +463,24 @@ const reelModalDesc = document.getElementById('reel-modal-desc');
 let activeModalReel = null;
 const reelVideos = [];
 
-function pauseAllInlineReels(exceptVideo = null) {
-  reelVideos.forEach((v) => {
-    if (v !== exceptVideo && !v.paused) {
-      v.pause();
+const reelObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    const v = entry.target;
+    if (entry.isIntersecting) {
+      v.play().catch(() => {});
     }
   });
-}
+}, { threshold: 0.1 });
 
 REELS.forEach((reel) => {
   const card = document.createElement('article');
   card.className = 'reel-card';
   card.innerHTML = `
-    <video src="assets/reels/${reel.file}" poster="${reel.poster}" playsinline loop muted preload="none" aria-label="${reel.title}"></video>
+    <video src="assets/reels/${reel.file}" poster="${reel.poster}" autoplay muted loop playsinline preload="auto" aria-label="${reel.title}"></video>
     <div class="reel-overlay" aria-hidden="true"></div>
     <div class="reel-top">
       <span class="reel-badge">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>
         ${reel.tag}
       </span>
       <div class="reel-icon-actions">
@@ -569,9 +492,6 @@ REELS.forEach((reel) => {
         </button>
       </div>
     </div>
-    <button type="button" class="reel-play-center" aria-label="Play ${reel.title}">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-    </button>
     <div class="reel-bottom">
       <h3>${reel.title}</h3>
       <p>${reel.desc}</p>
@@ -580,45 +500,56 @@ REELS.forEach((reel) => {
   `;
 
   const video = card.querySelector('video');
-  const playBtn = card.querySelector('.reel-play-center');
   const muteBtn = card.querySelector('.reel-mute-btn');
   const expandBtn = card.querySelector('.reel-expand-btn');
   const progressBar = card.querySelector('.reel-progress > span');
   reelVideos.push(video);
 
-  const togglePlay = () => {
-    if (video.paused) {
-      pauseAllInlineReels(video);
-      video.play().catch(() => {});
-      studioAudio.playChime(659.25);
-    } else {
-      video.pause();
-      studioAudio.playTick();
-    }
-  };
+  // Start continuously playing immediately (muted autoplay is supported across all browsers)
+  video.muted = true;
+  video.loop = true;
+  video.play().catch(() => {});
+  reelObserver.observe(video);
 
-  video.addEventListener('click', togglePlay);
-  playBtn.addEventListener('click', togglePlay);
-  video.addEventListener('play', () => card.classList.add('is-playing'));
-  video.addEventListener('pause', () => card.classList.remove('is-playing'));
   video.addEventListener('timeupdate', () => {
     if (video.duration) {
       progressBar.style.width = `${(video.currentTime / video.duration) * 100}%`;
     }
   });
 
-  muteBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    video.muted = !video.muted;
+  // Tapping video toggles sound cleanly while keeping continuous playback
+  const toggleMute = () => {
+    const nextMuted = !video.muted;
+    if (!nextMuted) {
+      // Mute other reels so only one reel audio track plays at once
+      reelVideos.forEach((other) => {
+        if (other !== video) {
+          other.muted = true;
+          const btn = other.closest('.reel-card')?.querySelector('.reel-mute-btn');
+          if (btn) {
+            btn.setAttribute('aria-label', 'Unmute reel');
+            btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
+          }
+        }
+      });
+    }
+    video.muted = nextMuted;
+    video.play().catch(() => {});
     muteBtn.setAttribute('aria-label', video.muted ? 'Unmute reel' : 'Mute reel');
     muteBtn.innerHTML = video.muted
       ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>'
       : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
+    studioAudio.playTick();
+  };
+
+  video.addEventListener('click', toggleMute);
+  muteBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleMute();
   });
 
   expandBtn.addEventListener('click', (e) => {
     e.stopPropagation();
-    pauseAllInlineReels();
     activeModalReel = reel;
     reelModalVideo.src = `assets/reels/${reel.file}`;
     reelModalVideo.poster = reel.poster;
@@ -645,7 +576,7 @@ document.getElementById('reel-modal-enquire').addEventListener('click', () => {
 });
 
 /* ==========================================================================
-   Google Reviews + Proof Screenshot Viewer
+   Google Reviews + Screenshot Proof Viewer
    ========================================================================== */
 const reviewsGrid = document.getElementById('reviews-grid');
 const reviewShotsGrid = document.getElementById('review-shots-grid');
@@ -731,12 +662,11 @@ const formStatus = document.getElementById('form-status');
 const refChip = document.getElementById('selected-ref-chip');
 const refText = document.getElementById('selected-ref-text');
 
-// Prevent selecting past dates
 dateInput.min = new Date().toISOString().split('T')[0];
 
 function buildWhatsAppMessage() {
   const lines = [
-    'Hello Vandanath Studio! ✨',
+    'Hello Vandanath Studio!',
     'I would like to enquire about booking a shoot:',
     '',
   ];
@@ -788,7 +718,6 @@ document.getElementById('clear-ref-btn').addEventListener('click', () => {
   studioAudio.playTick();
 });
 
-/* Accessible :user-invalid ARIA sync & polite live region (Modern Web Guidance) */
 const linkError = (el, shown) => {
   const errorId = el.dataset.error;
   if (!errorId) return;
@@ -898,14 +827,12 @@ document.getElementById('copy-wa-btn').addEventListener('click', async () => {
     formStatus.textContent = 'Enquiry message copied! Paste it directly in WhatsApp (+91 90961 22494).';
     studioAudio.playChime(783.99);
   } catch (_) {
-    formStatus.style.color = 'var(--accent)';
+    formStatus.style.color = 'var(--leather)';
     formStatus.textContent = 'Please select and copy the message preview above.';
   }
 });
 
-/* ==========================================================================
-   Scroll Reveal Fallback for Browsers Without CSS View Timelines
-   ========================================================================== */
+/* Scroll reveal fallback */
 if (!CSS.supports('(animation-timeline: view()) and (animation-range: entry)') &&
     window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
   const revealEls = document.querySelectorAll('.reveal-on-scroll');
@@ -921,5 +848,4 @@ if (!CSS.supports('(animation-timeline: view()) and (animation-range: entry)') &
   revealEls.forEach((el) => observer.observe(el));
 }
 
-/* Footer year */
 document.getElementById('footer-year').textContent = String(new Date().getFullYear());

@@ -1,17 +1,47 @@
 /**
- * Vandanath Studio — Synthesized Web Audio Studio Sound Engine
- * Pure Web Audio API (zero external audio downloads, instant tactile feedback).
- * Respects browser autoplay policies and provides clean opt-in toggle.
+ * Vandanath Studio — Always-On Synthesized Web Audio Studio Sound Engine
+ * Pure Web Audio API (zero external audio downloads).
+ * Enabled by default and automatically unlocks on the visitor's first gesture
+ * to satisfy browser autoplay policies cleanly without any toggle clutter.
  */
 
 class StudioAudio {
   constructor() {
     this.ctx = null;
-    this.enabled = false;
+    this.enabled = true;
+    this.unlocked = false;
     this.ambientGain = null;
     this.ambientOscs = [];
     this.masterGain = null;
     this.lastHoverAt = 0;
+
+    this._bindUnlock();
+  }
+
+  _bindUnlock() {
+    const unlock = () => {
+      if (this.unlocked) return;
+      const ctx = this._ensureContext();
+      if (!ctx) return;
+      if (ctx.state === 'suspended') {
+        ctx.resume().then(() => {
+          this.unlocked = true;
+          this._startAmbient();
+        }).catch(() => {});
+      } else {
+        this.unlocked = true;
+        this._startAmbient();
+      }
+      if (this.unlocked) {
+        window.removeEventListener('pointerdown', unlock, true);
+        window.removeEventListener('keydown', unlock, true);
+        window.removeEventListener('touchstart', unlock, true);
+      }
+    };
+
+    window.addEventListener('pointerdown', unlock, { capture: true, passive: true });
+    window.addEventListener('keydown', unlock, { capture: true, passive: true });
+    window.addEventListener('touchstart', unlock, { capture: true, passive: true });
   }
 
   _ensureContext() {
@@ -20,7 +50,7 @@ class StudioAudio {
       if (!AudioCtx) return null;
       this.ctx = new AudioCtx();
       this.masterGain = this.ctx.createGain();
-      this.masterGain.gain.value = 0.55;
+      this.masterGain.gain.value = 0.45;
       this.masterGain.connect(this.ctx.destination);
     }
     if (this.ctx.state === 'suspended') {
@@ -29,48 +59,32 @@ class StudioAudio {
     return this.ctx;
   }
 
-  setEnabled(next) {
-    this.enabled = Boolean(next);
-    if (this.enabled) {
-      this._ensureContext();
-      this._startAmbient();
-      this.playLightSwitch();
-    } else {
-      this._stopAmbient();
-    }
-    return this.enabled;
-  }
-
-  toggle() {
-    return this.setEnabled(!this.enabled);
-  }
-
-  /** Soft, warm, barely-there darkroom ambient chord (pure warmth, never intrusive) */
+  /** Soft, warm, barely-there gallery ambient chord */
   _startAmbient() {
     const ctx = this._ensureContext();
     if (!ctx || this.ambientGain) return;
 
     const gain = ctx.createGain();
     gain.gain.setValueAtTime(0.0001, ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.032, ctx.currentTime + 1.8);
+    gain.gain.exponentialRampToValueAtTime(0.022, ctx.currentTime + 2.0);
 
     const filter = ctx.createBiquadFilter();
     filter.type = 'lowpass';
-    filter.frequency.value = 340;
+    filter.frequency.value = 320;
     filter.Q.value = 0.7;
 
     filter.connect(gain);
     gain.connect(this.masterGain);
 
-    // Warm suspended chord (F2, C3, G3, A3)
+    // Warm gallery pad (F2, C3, G3, A3)
     const freqs = [87.31, 130.81, 196.0, 220.0];
     this.ambientOscs = freqs.map((freq, idx) => {
       const osc = ctx.createOscillator();
       osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
       osc.frequency.value = freq;
-      osc.detune.value = (idx - 1.5) * 4;
+      osc.detune.value = (idx - 1.5) * 3.5;
       const g = ctx.createGain();
-      g.gain.value = idx === 0 ? 0.35 : 0.16;
+      g.gain.value = idx === 0 ? 0.34 : 0.14;
       osc.connect(g);
       g.connect(filter);
       osc.start();
@@ -80,31 +94,11 @@ class StudioAudio {
     this.ambientGain = gain;
   }
 
-  _stopAmbient() {
-    if (!this.ambientGain || !this.ctx) return;
-    const now = this.ctx.currentTime;
-    const gain = this.ambientGain;
-    const oscs = this.ambientOscs;
-    this.ambientGain = null;
-    this.ambientOscs = [];
-    try {
-      gain.gain.cancelScheduledValues(now);
-      gain.gain.setValueAtTime(Math.max(gain.gain.value, 0.0001), now);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
-      setTimeout(() => {
-        oscs.forEach((o) => {
-          try { o.stop(); o.disconnect(); } catch (_) {}
-        });
-        try { gain.disconnect(); } catch (_) {}
-      }, 520);
-    } catch (_) {}
-  }
-
-  /** Realistic mechanical DSLR/mirrorless camera shutter click */
+  /** Realistic mechanical camera shutter click */
   playShutter() {
     if (!this.enabled) return;
     const ctx = this._ensureContext();
-    if (!ctx) return;
+    if (!ctx || ctx.state !== 'running') return;
     const now = ctx.currentTime;
 
     const triggerSnap = (offset, duration, freq, volume) => {
@@ -133,17 +127,15 @@ class StudioAudio {
       noise.start(now + offset);
     };
 
-    // Two-curtain mechanical shutter signature
-    triggerSnap(0, 0.032, 2600, 0.24);
-    triggerSnap(0.048, 0.044, 1550, 0.16);
+    triggerSnap(0, 0.032, 2600, 0.22);
+    triggerSnap(0.048, 0.044, 1550, 0.15);
 
-    // Subtle aperture body thump
     const thump = ctx.createOscillator();
     thump.type = 'triangle';
     thump.frequency.setValueAtTime(140, now);
     thump.frequency.exponentialRampToValueAtTime(48, now + 0.06);
     const tg = ctx.createGain();
-    tg.gain.setValueAtTime(0.14, now);
+    tg.gain.setValueAtTime(0.12, now);
     tg.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
     thump.connect(tg);
     tg.connect(this.masterGain);
@@ -151,37 +143,37 @@ class StudioAudio {
     thump.stop(now + 0.08);
   }
 
-  /** Delicate glass tick on hovering interactive elements */
+  /** Delicate tick on hovering interactive elements */
   playTick() {
     if (!this.enabled) return;
     const nowMs = performance.now();
-    if (nowMs - this.lastHoverAt < 95) return;
+    if (nowMs - this.lastHoverAt < 110) return;
     this.lastHoverAt = nowMs;
 
     const ctx = this._ensureContext();
-    if (!ctx) return;
+    if (!ctx || ctx.state !== 'running') return;
     const now = ctx.currentTime;
 
     const osc = ctx.createOscillator();
     osc.type = 'sine';
-    osc.frequency.setValueAtTime(980, now);
-    osc.frequency.exponentialRampToValueAtTime(620, now + 0.045);
+    osc.frequency.setValueAtTime(920, now);
+    osc.frequency.exponentialRampToValueAtTime(580, now + 0.042);
 
     const g = ctx.createGain();
-    g.gain.setValueAtTime(0.045, now);
-    g.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+    g.gain.setValueAtTime(0.038, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.048);
 
     osc.connect(g);
     g.connect(this.masterGain);
     osc.start(now);
-    osc.stop(now + 0.06);
+    osc.stop(now + 0.055);
   }
 
   /** Warm studio chime when switching filters, slides, or tabs */
   playChime(pitch = 523.25) {
     if (!this.enabled) return;
     const ctx = this._ensureContext();
-    if (!ctx) return;
+    if (!ctx || ctx.state !== 'running') return;
     const now = ctx.currentTime;
 
     const osc = ctx.createOscillator();
@@ -194,11 +186,11 @@ class StudioAudio {
 
     const g = ctx.createGain();
     g.gain.setValueAtTime(0.001, now);
-    g.gain.linearRampToValueAtTime(0.085, now + 0.015);
-    g.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+    g.gain.linearRampToValueAtTime(0.075, now + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
 
     const og = ctx.createGain();
-    og.gain.value = 0.12;
+    og.gain.value = 0.1;
 
     osc.connect(g);
     over.connect(og);
@@ -207,31 +199,8 @@ class StudioAudio {
 
     osc.start(now);
     over.start(now);
-    osc.stop(now + 0.38);
-    over.stop(now + 0.38);
-  }
-
-  /** Tactile studio lighting dimmer click */
-  playLightSwitch() {
-    if (!this.enabled) return;
-    const ctx = this._ensureContext();
-    if (!ctx) return;
-    const now = ctx.currentTime;
-
-    const osc = ctx.createOscillator();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(360, now);
-    osc.frequency.exponentialRampToValueAtTime(740, now + 0.075);
-
-    const g = ctx.createGain();
-    g.gain.setValueAtTime(0.001, now);
-    g.gain.linearRampToValueAtTime(0.11, now + 0.01);
-    g.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
-
-    osc.connect(g);
-    g.connect(this.masterGain);
-    osc.start(now);
-    osc.stop(now + 0.18);
+    osc.stop(now + 0.36);
+    over.stop(now + 0.36);
   }
 
   /** Harmonic confirmation chord when sending WhatsApp enquiry */
