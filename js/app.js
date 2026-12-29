@@ -144,7 +144,7 @@ function applyTheme(theme) {
     document.documentElement.removeAttribute('data-theme');
   }
   const metaTheme = document.querySelector('meta[name="theme-color"]');
-  if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#15120F' : '#F2EAE1');
+  if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#101012' : '#F2EAE1');
   if (themeToggleBtn) {
     const isDark = theme === 'dark';
     themeToggleBtn.setAttribute('aria-pressed', String(isDark));
